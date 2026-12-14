@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary SEO -->
+  <title>Chalo — Office Time Calculator | Track Work Hours & Logout Time</title>
+  <meta name="description" content="Chalo is a free office time calculator. Enter your login time and instantly see your logout time, hours worked, and remaining time for an 8.5-hour workday. No signup needed.">
+  <meta name="keywords" content="office time calculator, work hours calculator, login logout time calculator, 8 hour workday calculator, office checkin checkout time, work time tracker">
+  <meta name="author" content="DevDunia">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://devdunia.com/office_time_calculator/">
+
+  <!-- Open Graph (WhatsApp, LinkedIn, Facebook) -->
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://devdunia.com/office_time_calculator/">
+  <meta property="og:title"       content="Chalo — Office Time Calculator">
+  <meta property="og:description" content="Enter your office login time and instantly know when to leave. Tracks worked hours, remaining time, and shows a live progress ring for your 8.5-hour workday.">
+  <meta property="og:image"       content="https://devdunia.com/office_time_calculator/og-image.png">
+  <meta property="og:site_name"   content="DevDunia">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Chalo — Office Time Calculator">
+  <meta name="twitter:description" content="Free tool to track your office work hours. Set login time, see logout time & progress instantly.">
+  <meta name="twitter:image"       content="https://devdunia.com/office_time_calculator/og-image.png">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Chalo — Office Time Calculator",
+    "url": "https://devdunia.com/office_time_calculator/",
+    "description": "Free office time calculator. Track your 8.5-hour workday — enter login time to get logout time, hours worked, and remaining time with a live progress ring.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "creator": { "@type": "Organization", "name": "DevDunia", "url": "https://devdunia.com" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #060b18;
+      --bg2:     #0d1526;
+      --bg3:     #111c32;
+      --bg4:     #16243e;
+      --border:  rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.12);
+      --text:    #f0f4ff;
+      --text2:   rgba(180,195,235,0.75);
+      --text3:   rgba(120,145,195,0.55);
+      --teal:    #00e5c7;
+      --teal2:   #00c4ab;
+      --purple:  #8b5cf6;
+      --amber:   #f59e0b;
+      --green:   #34d399;
+      --red:     #f87171;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Background particles ── */
+    .bg-glow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 15% 10%, rgba(0,229,199,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 80%, rgba(139,92,246,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 50% 50%, rgba(0,229,199,0.03) 0%, transparent 70%);
+    }
+    .grid-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(0,229,199,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,199,0.018) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* ── Main container ── */
+    .card {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 520px;
+      background: rgba(13,21,38,0.85);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--border2);
+      border-radius: 28px;
+      padding: 28px 28px 24px;
+      box-shadow:
+        0 0 0 1px rgba(0,229,199,0.04),
+        0 24px 64px rgba(0,0,0,0.55),
+        0 4px 16px rgba(0,0,0,0.3);
+      animation: fadeIn 0.6s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* top glow line */
+    .card::before {
+      content: '';
+      position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,229,199,0.5), transparent);
+      border-radius: 999px;
+    }
+
+    /* ── Header ── */
+    .hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(0,229,199,0.2), rgba(139,92,246,0.2));
+      border: 1px solid rgba(0,229,199,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .logo-text {
+      font-size: 1.45rem; font-weight: 800; letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #fff 30%, var(--teal));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .logo-sub { font-size: 0.72rem; color: var(--text3); margin-top: 1px; letter-spacing: 0.02em; }
+
+    .live-clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem; font-weight: 600;
+      color: var(--teal);
+      background: rgba(0,229,199,0.08);
+      border: 1px solid rgba(0,229,199,0.18);
+      border-radius: 10px;
+      padding: 6px 12px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Presets ── */
+    .presets {
+      display: flex; gap: 7px; flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .preset {
+      flex: 1; min-width: 64px;
+      padding: 9px 4px; border-radius: 12px;
+      font-size: 0.88rem; font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--bg3); color: var(--text2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .preset:hover {
+      background: rgba(0,229,199,0.1);
+      border-color: rgba(0,229,199,0.35);
+      color: var(--teal);
+      transform: translateY(-2px);
+    }
+    .preset.active {
+      background: linear-gradient(135deg, rgba(0,229,199,0.2), rgba(0,196,171,0.15));
+      border-color: rgba(0,229,199,0.5);
+      color: var(--teal);
+      box-shadow: 0 4px 14px rgba(0,229,199,0.2);
+    }
+
+    /* ── Input card ── */
+    .input-card {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .input-card::before {
+      content: 'SET LOGIN TIME';
+      position: absolute; top: -9px; left: 20px;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px;
+      color: var(--teal);
+      background: var(--bg3); padding: 0 8px;
+    }
+    .inputs-row {
+      display: flex; align-items: flex-end; gap: 12px; justify-content: center;
+    }
+    .input-group { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .input-lbl {
+      font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--text3);
+    }
+    .time-input, .period-sel {
+      width: 76px; height: 54px;
+      background: var(--bg2); border: 1.5px solid var(--border2);
+      border-radius: 14px; color: var(--text);
+      font-size: 1.5rem; font-weight: 700; font-family: 'JetBrains Mono', monospace;
+      text-align: center; outline: none;
+      transition: all 0.2s ease;
+    }
+    .time-input:hover, .period-sel:hover {
+      border-color: rgba(255,255,255,0.2);
+      background: var(--bg4);
+    }
+    .time-input:focus, .period-sel:focus {
+      border-color: var(--teal);
+      background: rgba(0,229,199,0.07);
+      box-shadow: 0 0 0 3px rgba(0,229,199,0.12);
+    }
+    .input-sep {
+      font-size: 1.8rem; font-weight: 700; color: var(--text3);
+      padding-bottom: 4px; user-select: none;
+    }
+    .period-sel {
+      font-size: 1.1rem; cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='rgba(255,255,255,0.35)' d='M5 7L1 3h8z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center bottom 8px;
+      padding-bottom: 4px;
+    }
+
+    /* ── Ring + stats ── */
+    .ring-section {
+      display: grid; grid-template-columns: 1fr 160px; gap: 16px;
+      margin-bottom: 16px; align-items: center;
+    }
+
+    /* left: stats */
+    .stats-col { display: flex; flex-direction: column; gap: 10px; }
+
+    .time-pills { display: flex; gap: 8px; }
+    .time-pill {
+      flex: 1; background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .pill-icon { font-size: 0.9rem; }
+    .pill-label { font-size: 0.65rem; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .pill-val {
+      font-size: 1rem; font-weight: 700; font-family: 'JetBrains Mono', monospace;
+      color: var(--amber); letter-spacing: -0.02em;
+    }
+
+    .stat-cards { display: flex; gap: 8px; }
+    .stat-card {
+      flex: 1; border-radius: 14px; padding: 12px;
+      display: flex; flex-direction: column; gap: 4px;
+      border: 1px solid var(--border);
+    }
+    .stat-worked { background: linear-gradient(135deg, rgba(0,229,199,0.1), rgba(0,196,171,0.05)); border-color: rgba(0,229,199,0.2); }
+    .stat-left   { background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(139,92,246,0.05)); border-color: rgba(139,92,246,0.2); }
+    .sc-lbl { font-size: 0.65rem; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .sc-val { font-size: 0.95rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; letter-spacing: -0.01em; }
+    .stat-worked .sc-val { color: var(--teal); }
+    .stat-left   .sc-val { color: var(--purple); }
+
+    /* right: ring */
+    .ring-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .ring-svg { width: 158px; height: 158px; transform: rotate(-90deg); }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(255,255,255,0.07);
+      stroke-width: 12;
+    }
+    .ring-fill {
+      fill: none;
+      stroke: url(#ringGrad);
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 408;
+      stroke-dashoffset: 408;
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.4,0,0.2,1);
+    }
+    .ring-fill-over {
+      fill: none;
+      stroke: url(#ringGradOver);
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 408;
+      stroke-dashoffset: 408;
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.4,0,0.2,1);
+      display: none;
+    }
+    .ring-center {
+      position: relative;
+      width: 158px; height: 158px; margin-top: -158px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .ring-pct {
+      font-size: 1.6rem; font-weight: 900; letter-spacing: -0.03em;
+      line-height: 1; color: var(--text);
+      transition: color 0.4s;
+    }
+    .ring-sub {
+      font-size: 0.68rem; color: var(--text3); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.6px;
+      margin-top: 2px;
+    }
+    .ring-status {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+    .status-ready    { background: rgba(255,255,255,0.07); color: var(--text3); border: 1px solid var(--border); }
+    .status-working  { background: rgba(0,229,199,0.12);   color: var(--teal);  border: 1px solid rgba(0,229,199,0.25); }
+    .status-done     { background: rgba(52,211,153,0.14);   color: var(--green); border: 1px solid rgba(52,211,153,0.3); }
+    .status-overtime { background: rgba(245,158,11,0.14);   color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+
+    /* ── Insight line ── */
+    .insight {
+      text-align: center; font-size: 0.78rem; color: var(--text3);
+      margin: 4px 0 14px;
+      min-height: 18px;
+      transition: color 0.3s;
+    }
+    .insight b { color: var(--teal); font-weight: 600; }
+
+    /* ── Footer ── */
+    .footer {
+      display: flex; gap: 10px;
+    }
+    .footer-link {
+      flex: 1; display: flex; align-items: center; gap: 8px;
+      padding: 10px 12px; border-radius: 12px;
+      text-decoration: none; border: 1px solid var(--border);
+      background: var(--bg3);
+      transition: all 0.2s ease;
+    }
+    .footer-link:hover { transform: translateY(-2px); }
+    .fl-devdunia { border-color: rgba(0,229,199,0.18); }
+    .fl-devdunia:hover { background: rgba(0,229,199,0.07); border-color: rgba(0,229,199,0.35); box-shadow: 0 4px 16px rgba(0,229,199,0.12); }
+    .fl-echo { border-color: rgba(139,92,246,0.18); }
+    .fl-echo:hover { background: rgba(139,92,246,0.07); border-color: rgba(139,92,246,0.35); box-shadow: 0 4px 16px rgba(139,92,246,0.12); }
+    .fl-icon { font-size: 1.2rem; }
+    .fl-text { flex: 1; }
+    .fl-name { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+    .fl-sub  { font-size: 0.68rem; color: var(--text3); }
+    .fl-arr  { font-size: 0.8rem; color: var(--text3); transition: transform 0.2s; }
+    .footer-link:hover .fl-arr { transform: translateX(3px); color: var(--text2); }
+
+    /* ── kbd hint ── */
+    .kbd-hint {
+      position: fixed; bottom: 16px; right: 16px;
+      font-size: 0.7rem; color: var(--text3);
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 5px 10px; z-index: 99;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .kbd {
+      padding: 1px 5px; border-radius: 5px;
+      border: 1px solid var(--border2); background: var(--bg3);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--text2);
+    }
+
+    /* ── Done burst animation ── */
+    @keyframes burst {
+      0%   { transform: scale(1); }
+      25%  { transform: scale(1.08); }
+      50%  { transform: scale(0.97); }
+      75%  { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    .done-burst { animation: burst 0.6s ease; }
+
+    /* ── Floating particles ── */
+    .particles {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .particle {
+      position: absolute; border-radius: 50%;
+      background: var(--teal); opacity: 0;
+      animation: float 8s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%   { opacity: 0; transform: translateY(100vh) scale(0); }
+      10%  { opacity: 0.15; }
+      90%  { opacity: 0.08; }
+      100% { opacity: 0; transform: translateY(-100px) scale(1); }
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 32px; left: 50%;
+      transform: translateX(-50%) translateY(140px);
+      background: var(--bg2); border: 1px solid var(--border2);
+      backdrop-filter: blur(20px); border-radius: 20px;
+      padding: 0; max-width: 380px; width: calc(100% - 32px);
+      box-shadow: 0 24px 56px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,229,199,0.06);
+      z-index: 9999; opacity: 0;
+      transition: all 0.5s cubic-bezier(0.16,1,0.3,1);
+      overflow: hidden;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast-head {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(0,229,199,0.08), rgba(139,92,246,0.08));
+    }
+    .toast-ava {
+      width: 40px; height: 40px; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border2); flex-shrink: 0;
+    }
+    .toast-ava img { width: 100%; height: 100%; object-fit: cover; }
+    .toast-info { flex: 1; }
+    .toast-title { font-size: 0.88rem; font-weight: 700; color: var(--text); }
+    .toast-sub { font-size: 0.7rem; color: var(--text3); margin-top: 2px; }
+    .toast-x {
+      background: rgba(255,255,255,0.07); border: none; color: var(--text2);
+      width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .toast-x:hover { background: rgba(255,255,255,0.14); color: var(--text); }
+    .toast-links { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .toast-link {
+      display: flex; align-items: center; gap: 9px;
+      padding: 9px 11px; border-radius: 12px;
+      text-decoration: none; border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .toast-link:hover { transform: translateX(3px); }
+    .tl-portfolio { background: rgba(139,92,246,0.09); border-color: rgba(139,92,246,0.2); }
+    .tl-portfolio:hover { background: rgba(139,92,246,0.16); }
+    .tl-devdunia  { background: rgba(0,229,199,0.09); border-color: rgba(0,229,199,0.2); }
+    .tl-devdunia:hover { background: rgba(0,229,199,0.16); }
+    .tl-github    { background: rgba(245,158,11,0.09); border-color: rgba(245,158,11,0.2); }
+    .tl-github:hover { background: rgba(245,158,11,0.16); }
+    .toast-link-txt { flex: 1; }
+    .toast-link-name { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+    .toast-link-desc { font-size: 0.68rem; color: var(--text3); }
+    .toast-arr { font-size: 0.8rem; color: var(--text3); }
+    .toast-link:hover .toast-arr { color: var(--text2); }
+
+    /* ── Reviews ── */
+    .reviews-section {
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 4px;
+    }
+    .reviews-toggle {
+      width: 100% !important; background: none !important; border: none !important;
+      cursor: pointer; color: inherit;
+      display: flex !important; align-items: center; justify-content: space-between;
+      padding: 10px 0; gap: 8px;
+    }
+    .reviews-title {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text3);
+    }
+    .reviews-toggle-right {
+      display: flex; align-items: center; gap: 7px;
+    }
+    .reviews-count {
+      font-size: 0.65rem; font-weight: 700;
+      background: var(--bg3); border: 1px solid var(--border2);
+      color: var(--text3); border-radius: 20px; padding: 1px 7px;
+    }
+    .reviews-chevron {
+      font-size: 0.85rem; color: var(--text3);
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    .reviews-chevron { transition: transform 0.3s ease; }
+    .reviews-list {
+      flex-direction: column; gap: 8px;
+      margin-top: 8px;
+    }
+    .review-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      display: flex; align-items: flex-start; gap: 10px;
+      transition: border-color 0.2s;
+    }
+    .review-card:hover { border-color: var(--border2); }
+    .review-avatar {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--teal), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 800; color: #fff;
+      flex-shrink: 0; opacity: 0.85;
+    }
+    .review-body { flex: 1; }
+    .review-text {
+      font-size: 0.8rem; color: var(--text2); line-height: 1.45;
+    }
+    .review-meta {
+      font-size: 0.62rem; color: var(--text3);
+      margin-top: 3px; display: flex; align-items: center; gap: 6px;
+    }
+    .review-stars { color: var(--amber); letter-spacing: 1px; font-size: 0.6rem; }
+
+    @media (max-width: 520px) {
+      .card { padding: 20px 16px 20px; border-radius: 22px; }
+      .ring-section { grid-template-columns: 1fr; }
+      .ring-wrap { flex-direction: row; gap: 12px; }
+      .ring-svg { width: 120px; height: 120px; }
+      .ring-center { width: 120px; height: 120px; margin-top: -120px; }
+      .ring-pct { font-size: 1.3rem; }
+      .time-pills { flex-direction: column; }
+    }
+  </style>
+  <script src="../js/common.js"></script>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="grid-bg"></div>
+
+<!-- floating particles -->
+<div class="particles" id="particles"></div>
+
+<div class="card">
+
+  <h1 class="sr-only">Chalo — Free Office Time Calculator: Track Work Hours, Login & Logout Time</h1>
+
+  <!-- Header -->
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-icon">🏢</div>
+      <div>
+        <div class="logo-text">Chalo</div>
+        <div class="logo-sub">Office Time Calculator</div>
+      </div>
+    </div>
+    <div class="live-clock" id="liveClock">--:--:--</div>
+  </div>
+
+  <!-- Quick presets -->
+  <div class="presets">
+    <button class="preset" data-h="9"  data-m="0"  data-p="AM">9:00</button>
+    <button class="preset" data-h="9"  data-m="30" data-p="AM">9:30</button>
+    <button class="preset" data-h="10" data-m="0"  data-p="AM">10:00</button>
+    <button class="preset" data-h="10" data-m="30" data-p="AM">10:30</button>
+    <button class="preset" data-h="11" data-m="0"  data-p="AM">11:00</button>
+    <button class="preset" data-h="11" data-m="30" data-p="AM">11:30</button>
+  </div>
+
+  <!-- Input card -->
+  <div class="input-card">
+    <div class="inputs-row">
+      <div class="input-group">
+        <span class="input-lbl">$ Hours</span>
+        <input type="number" id="hIn" class="time-input" min="1" max="12" placeholder="9">
+      </div>
+      <div class="input-sep">:</div>
+      <div class="input-group">
+        <span class="input-lbl">$ Minutes</span>
+        <input type="number" id="mIn" class="time-input" min="0" max="59" placeholder="00">
+      </div>
+      <div class="input-group">
+        <span class="input-lbl">$ Period</span>
+        <select id="pSel" class="period-sel">
+          <option value="AM">AM</option>
+          <option value="PM">PM</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ring + Stats -->
+  <div class="ring-section">
+
+    <!-- Left: stats -->
+    <div class="stats-col">
+      <div class="time-pills">
+        <div class="time-pill">
+          <span class="pill-icon">🔓</span>
+          <span class="pill-label">Login</span>
+          <span class="pill-val" id="loginVal">--:--</span>
+        </div>
+        <div class="time-pill">
+          <span class="pill-icon">🔒</span>
+          <span class="pill-label">Logout</span>
+          <span class="pill-val" id="logoutVal">--:--</span>
+        </div>
+      </div>
+      <div class="stat-cards">
+        <div class="stat-card stat-worked">
+          <span class="sc-lbl">Worked</span>
+          <span class="sc-val" id="workedVal">0h 0m</span>
+        </div>
+        <div class="stat-card stat-left">
+          <span class="sc-lbl">Remaining</span>
+          <span class="sc-val" id="leftVal">8h 30m</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: ring -->
+    <div class="ring-wrap">
+      <svg class="ring-svg" viewBox="0 0 158 158">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#00e5c7"/>
+            <stop offset="100%" stop-color="#8b5cf6"/>
+          </linearGradient>
+          <linearGradient id="ringGradOver" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#ef4444"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-track" cx="79" cy="79" r="65"/>
+        <circle class="ring-fill" id="ringFill" cx="79" cy="79" r="65"/>
+        <circle class="ring-fill-over" id="ringFillOver" cx="79" cy="79" r="65"/>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-pct" id="ringPct">0%</div>
+        <div class="ring-sub">complete</div>
+      </div>
+      <div class="ring-status status-ready" id="ringStatus">Ready</div>
+    </div>
+  </div>
+
+  <!-- Insight -->
+  <div class="insight" id="insightText">Set login time or pick a preset above ↑</div>
+
+  <!-- Footer links -->
+  <div class="footer">
+    <a href="https://devdunia.com" target="_blank" class="footer-link fl-devdunia">
+      <span class="fl-icon">🛠️</span>
+      <div class="fl-text">
+        <div class="fl-name">DevDunia</div>
+        <div class="fl-sub">100+ free dev tools</div>
+        <div class="fl-sub">Star it on github</div>
+      </div>
+      <span class="fl-arr">→</span>
+    </a>
+    <a href="https://echobash.com" target="_blank" class="footer-link fl-echo">
+      <span class="fl-icon">👨‍💻</span>
+      <div class="fl-text">
+        <div class="fl-name">EchoBash</div>
+        <div class="fl-sub">Portfolio & blog</div>
+      </div>
+      <span class="fl-arr">→</span>
+    </a>
+  </div>
+
+  <!-- Reviews (collapsible) -->
+  <div class="reviews-section">
+    <button class="reviews-toggle" id="reviewsToggle" aria-expanded="false" onclick="toggleReviews(this)">
+      <span class="reviews-title">Reviews</span>
+      <span class="reviews-toggle-right">
+        <span class="reviews-count">5</span>
+        <span class="reviews-chevron" id="reviewsChevron">▾</span>
+      </span>
+    </button>
+    <div class="reviews-list" id="reviewsList" style="display:none">
+
+      <div class="review-card">
+        <div class="review-avatar">AN</div>
+        <div class="review-body">
+          <div class="review-text">Pehle wala design sahi tha. Weekend pr fix kro 😐</div>
+          <div class="review-meta"><span class="review-stars">★★★☆☆</span><span>Anonymous</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-avatar">RK</div>
+        <div class="review-body">
+          <div class="review-text">Achha hai, konse tech stack pr hai?</div>
+          <div class="review-meta"><span class="review-stars">★★★★☆</span><span>Anonymous</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-avatar">SK</div>
+        <div class="review-body">
+          <div class="review-text">Badhiya hai, bookmark kr leta hu 🔖</div>
+          <div class="review-meta"><span class="review-stars">★★★★★</span><span>Anonymous</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-avatar">VT</div>
+        <div class="review-body">
+          <div class="review-text">Isme esa hona chaiye ki localstorage me rkhle ki aaj din me jo check in time daala woh evening tk rhan chaiye</div>
+          <div class="review-meta"><span class="review-stars">★★★★☆</span><span>Anonymous</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-avatar">MJ</div>
+        <div class="review-body">
+          <div class="review-text">Nice one bro, isme buy me a coffee wala add krdo ☕</div>
+          <div class="review-meta"><span class="review-stars">★★★★★</span><span>Anonymous</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Keyboard hint -->
+<div class="kbd-hint">
+  <span class="kbd">↑↓</span> adjust &nbsp;
+  <span class="kbd">Shift</span>+<span class="kbd">↑↓</span> ×5
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <div class="toast-head">
+    <div class="toast-ava"><img src="https://avatars.githubusercontent.com/u/17334155" alt="Author"></div>
+    <div class="toast-info">
+      <div class="toast-title">Liked Chalo? ⭐ Star on GitHub!</div>
+      <div class="toast-sub">Support the creator & explore more</div>
+    </div>
+    <button class="toast-x" id="toastX">✕</button>
+  </div>
+  <div class="toast-links">
+    <a href="https://echobash.com" target="_blank" class="toast-link tl-portfolio">
+      <span>👨‍💻</span>
+      <div class="toast-link-txt"><div class="toast-link-name">EchoBash</div><div class="toast-link-desc">About the author</div></div>
+      <span class="toast-arr">→</span>
+    </a>
+    <a href="https://devdunia.com" target="_blank" class="toast-link tl-devdunia">
+      <span>🛠️</span>
+      <div class="toast-link-txt"><div class="toast-link-name">DevDunia.com</div><div class="toast-link-desc">100+ free developer tools</div></div>
+      <span class="toast-arr">→</span>
+    </a>
+    <a href="https://github.com/echobash/devdunia" target="_blank" class="toast-link tl-github">
+      <span>⭐</span>
+      <div class="toast-link-txt"><div class="toast-link-name">Star on GitHub</div><div class="toast-link-desc">Support the project</div></div>
+      <span class="toast-arr">→</span>
+    </a>
+  </div>
+</div>
+
+<script>
+/* ── DOM refs ── */
+const hIn = document.getElementById('hIn');
+const mIn = document.getElementById('mIn');
+const pSel = document.getElementById('pSel');
+const loginVal   = document.getElementById('loginVal');
+const logoutVal  = document.getElementById('logoutVal');
+const workedVal  = document.getElementById('workedVal');
+const leftVal    = document.getElementById('leftVal');
+const ringFill   = document.getElementById('ringFill');
+const ringFillOver = document.getElementById('ringFillOver');
+const ringPct    = document.getElementById('ringPct');
+const ringStatus = document.getElementById('ringStatus');
+const insightText= document.getElementById('insightText');
+const liveClock  = document.getElementById('liveClock');
+
+const CIRCUMFERENCE = 2 * Math.PI * 65; // ≈ 408.41
+
+let loginDate = null, logoutDate = null;
+let focusedInput = null;
+
+/* ── Live clock ── */
+function tickClock() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2,'0');
+  const mm = String(now.getMinutes()).padStart(2,'0');
+  const ss = String(now.getSeconds()).padStart(2,'0');
+  liveClock.textContent = `${hh}:${mm}:${ss}`;
+}
+setInterval(tickClock, 1000);
+tickClock();
+
+/* ── Floating particles ── */
+(function() {
+  const wrap = document.getElementById('particles');
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 3 + 2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      animation-delay:${Math.random()*8}s;
+      animation-duration:${6+Math.random()*6}s;
+      background:${Math.random()>0.5?'#00e5c7':'#8b5cf6'};
+    `;
+    wrap.appendChild(p);
+  }
+})();
+
+/* ── Format time ── */
+function fmt(date) {
+  let h = date.getHours();
+  const m = String(date.getMinutes()).padStart(2,'0');
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  return `${h}:${m} ${ap}`;
+}
+function fmtDuration(ms) {
+  if (ms < 0) ms = 0;
+  const s = Math.floor(ms/1000);
+  const h = Math.floor(s/3600);
+  const m = Math.floor((s%3600)/60);
+  const sec = s%60;
+  return `${h}h ${m}m ${String(sec).padStart(2,'0')}s`;
+}
+function fmtHM(ms) {
+  if (ms < 0) ms = 0;
+  const s = Math.floor(ms/1000);
+  const h = Math.floor(s/3600);
+  const m = Math.floor((s%3600)/60);
+  return `${h}h ${m}m`;
+}
+
+/* ── Ring helper ── */
+function setRing(pct, isOver) {
+  const offset = CIRCUMFERENCE - (CIRCUMFERENCE * Math.min(pct,100) / 100);
+  if (isOver) {
+    ringFill.style.display = 'none';
+    ringFillOver.style.display = '';
+    ringFillOver.style.strokeDashoffset = offset;
+  } else {
+    ringFill.style.display = '';
+    ringFillOver.style.display = 'none';
+    ringFill.style.strokeDashoffset = offset;
+  }
+}
+
+/* ── Status helper ── */
+function setStatus(label, cls) {
+  ringStatus.textContent = label;
+  ringStatus.className = 'ring-status ' + cls;
+}
+
+/* ── Calculate & display ── */
+function calculate() {
+  let h = parseInt(hIn.value) || 9;
+  let m = parseInt(mIn.value) || 0;
+  const p = pSel.value;
+
+  if (p === 'PM' && h !== 12) h += 12;
+  if (p === 'AM' && h === 12) h = 0;
+
+  loginDate = new Date();
+  loginDate.setHours(h, m, 0, 0);
+  logoutDate = new Date(loginDate.getTime() + 8.5 * 60 * 60000);
+
+  loginVal.textContent  = fmt(loginDate);
+  logoutVal.textContent = fmt(logoutDate);
+  update();
+  save();
+}
+
+/* ── Live update ── */
+function update() {
+  if (!loginDate || !logoutDate) return;
+  const now = new Date();
+  const totalMs = 8.5 * 3600000;
+
+  if (loginDate > now) {
+    /* Not started */
+    workedVal.textContent = '0h 0m';
+    leftVal.textContent   = '8h 30m';
+    ringPct.textContent = '0%';
+    setRing(0, false);
+    setStatus('Ready', 'status-ready');
+    insightText.innerHTML = 'Set your login time above to get started.';
+
+  } else {
+    const elapsed = now - loginDate;
+    const pct = Math.min(elapsed / totalMs * 100, 100);
+    const isOver = now > logoutDate;
+
+    workedVal.textContent = fmtHM(elapsed);
+
+    if (isOver) {
+      const overtimeMs = now - logoutDate;
+      leftVal.textContent   = '+' + fmtHM(overtimeMs);
+      ringPct.textContent = '100%';
+      setRing(100, true);
+      setStatus('Done ✓', 'status-done');
+      insightText.innerHTML = `Overtime: <b>+${fmtHM(overtimeMs)}</b> past your target. Great job! 🎉`;
+      ringPct.style.color = '#f59e0b';
+    } else {
+      const remaining = logoutDate - now;
+      leftVal.textContent   = fmtHM(remaining);
+      ringPct.textContent = Math.round(pct) + '%';
+      setRing(pct, false);
+      setStatus(Math.round(pct) + '%', 'status-working');
+      ringPct.style.color = '';
+
+      if (pct < 25) {
+        insightText.innerHTML = `Just getting started. Logout at <b>${fmt(logoutDate)}</b>.`;
+      } else if (pct < 50) {
+        insightText.innerHTML = `Almost halfway through. <b>${fmtHM(remaining)}</b> remaining.`;
+      } else if (pct < 75) {
+        insightText.innerHTML = `More than halfway! <b>${fmtHM(remaining)}</b> to go.`;
+      } else if (pct < 90) {
+        insightText.innerHTML = `Almost there! Only <b>${fmtHM(remaining)}</b> left.`;
+      } else {
+        insightText.innerHTML = `Final stretch! Checkout at <b>${fmt(logoutDate)}</b> 🏁`;
+      }
+
+    }
+  }
+}
+
+/* ── Storage ── */
+function save() {
+  try {
+    localStorage.setItem('chalo_v2', JSON.stringify({ h: hIn.value, m: mIn.value, p: pSel.value }));
+  } catch(_) {}
+}
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem('chalo_v2') || 'null');
+    if (d) { hIn.value = d.h; mIn.value = d.m; pSel.value = d.p; }
+    else    { hIn.value = 9;  mIn.value = 0;   pSel.value = 'AM'; }
+  } catch(_) { hIn.value = 9; mIn.value = 0; pSel.value = 'AM'; }
+
+  /* mark active preset */
+  document.querySelectorAll('.preset').forEach(b => {
+    if (+b.dataset.h === +hIn.value && +b.dataset.m === +mIn.value && b.dataset.p === pSel.value) {
+      b.classList.add('active');
+    }
+  });
+}
+
+/* ── Event wiring ── */
+[hIn, mIn, pSel].forEach(el => {
+  el.addEventListener('input',  () => { calculate(); });
+  el.addEventListener('change', () => { calculate(); });
+  el.addEventListener('focus',  () => { focusedInput = el; });
+  el.addEventListener('blur',   () => { focusedInput = null; });
+});
+
+document.querySelectorAll('.preset').forEach(btn => {
+  btn.addEventListener('click', () => {
+    hIn.value = btn.dataset.h;
+    mIn.value = btn.dataset.m;
+    pSel.value = btn.dataset.p;
+    document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    calculate();
+  });
+});
+
+document.addEventListener('keydown', e => {
+  if (!focusedInput) return;
+  const step = e.shiftKey ? 5 : 1;
+  if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (focusedInput === hIn) { let v = (+hIn.value || 1) + step; hIn.value = v > 12 ? 1 : v; }
+    else if (focusedInput === mIn) { let v = (+mIn.value || 0) + step; mIn.value = v >= 60 ? v - 60 : v; }
+    calculate();
+  } else if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    if (focusedInput === hIn) { let v = (+hIn.value || 1) - step; hIn.value = v < 1 ? 12 : v; }
+    else if (focusedInput === mIn) { let v = (+mIn.value || 0) - step; mIn.value = v < 0 ? v + 60 : v; }
+    calculate();
+  }
+});
+
+/* ── Toast ── */
+(function() {
+  const toast = document.getElementById('toast');
+  const KEY = 'chalo_toast', MAX = 2, GAP = 6 * 3600000;
+  const today = new Date().toISOString().slice(0,10);
+  let state = { day: today, count: 0, last: 0 };
+  try { const r = JSON.parse(localStorage.getItem(KEY)||'null'); if(r) state = {...state,...r}; } catch(_){}
+  if (state.day !== today) state = { day: today, count: 0, last: 0 };
+  const now = Date.now();
+  if (state.count < MAX && (!state.last || now - stated.last >= GAP)) {
+    setTimeout(() => {
+      toast.classList.add('show');
+      state.count++; state.last = Date.now();
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(_){}
+    }, 4000);
+  }
+  document.getElementById('toastX').addEventListener('click', () => toast.classList.remove('show'));
+})();
+
+/* ── Reviews toggle ── */
+function toggleReviews(btn) {
+  var list = document.getElementById('reviewsList');
+  var chevron = document.getElementById('reviewsChevron');
+  var opening = list.style.display === 'none' || list.style.display === '';
+  list.style.cssText = opening
+    ? 'display:flex !important; flex-direction:column; gap:8px; margin-top:8px;'
+    : 'display:none !important;';
+  chevron.style.transform = opening ? 'rotate(180deg)' : 'rotate(0deg)';
+  btn.setAttribute('aria-expanded', opening);
+}
+
+/* ── Init ── */
+window.addEventListener('load', () => {
+  load();
+  calculate();
+  setInterval(update, 1000);
+});
+</script>
+</body>
+</html>
