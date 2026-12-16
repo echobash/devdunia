@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buy Ali Anwar a chai ☕</title>
+<meta name="description" content="Liked something Ali Anwar built? Buy him a chai over UPI — PhonePe, Google Pay, Paytm or any UPI app.">
+<meta property="og:title" content="Buy Ali Anwar a chai ☕">
+<meta property="og:description" content="Liked something I built? Buy me a chai over UPI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --board: #23302a; --wood: #7a4a25; --wood-dark: #5b3519;
+    --chalk: #f4f1e8; --chalk-dim: #dfe8e1; --yellow: #ffe9a8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    display: grid; place-items: center; padding: 16px;
+    font-family: 'Kalam', 'Comic Sans MS', cursive; color: var(--chalk);
+    background: #1b1410;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(255,233,168,.10), transparent 45%),
+      radial-gradient(ellipse at 85% 90%, rgba(255,140,66,.08), transparent 50%);
+  }
+
+  /* ---------- the chalkboard card ---------- */
+  .board {
+    width: min(380px, 100%);
+    background-color: var(--board);
+    background-image:
+      radial-gradient(ellipse at 30% 15%, rgba(255,255,255,.08), transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(255,255,255,.05), transparent 50%);
+    border: 12px solid var(--wood); border-radius: 10px;
+    box-shadow: inset 0 0 0 2px var(--wood-dark), 0 20px 50px rgba(0,0,0,.5);
+    padding: 18px 20px 16px; text-align: center;
+  }
+
+  /* steaming chai glass */
+  .cup { width: 64px; height: 72px; display: block; margin: 0 auto 2px; overflow: visible; }
+  .steam path { fill: none; stroke: rgba(244,241,232,.7); stroke-width: 2.5; stroke-linecap: round; animation: rise 2.6s ease-in-out infinite; }
+  .steam path:nth-child(2) { animation-delay: .9s; }
+  .steam path:nth-child(3) { animation-delay: 1.7s; }
+  @keyframes rise {
+    0% { opacity: 0; transform: translateY(6px); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-10px); }
+  }
+
+  h1 { margin: 0; font-size: 30px; line-height: 1.1; color: var(--yellow); }
+  .by { margin: 2px 0 0; font-size: 19px; color: var(--chalk); }
+  .by b { font-weight: 700; }
+  .sub { margin: 6px auto 0; max-width: 30ch; font-size: 15px; line-height: 1.35; color: var(--chalk-dim); }
+
+  .chalkline { display: block; width: 100%; height: 10px; margin: 12px 0 8px; }
+
+  .amt { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 18px; }
+  .amt b { font-size: 34px; line-height: 1; color: var(--yellow); }
+  .reroll {
+    font-family: inherit; font-size: 14px; font-weight: 700; color: var(--chalk-dim); cursor: pointer;
+    background: transparent; border: 1.5px dashed rgba(244,241,232,.45); border-radius: 999px;
+    padding: 3px 10px 1px; min-height: 32px; white-space: nowrap;
+  }
+  .reroll:hover { border-style: solid; color: var(--chalk); }
+
+  .qr {
+    display: block; width: 100%; max-width: 230px; margin: 12px auto 0;
+    background: #fff; border-radius: 10px; padding: 8px; box-shadow: 0 4px 0 rgba(0,0,0,.3);
+  }
+  .scan { margin: 8px 0 0; font-size: 14px; color: var(--chalk-dim); }
+
+  .upi { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 19px; font-weight: 700; }
+  .copy {
+    font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    color: var(--board); background: var(--yellow); border: 0; border-radius: 6px; padding: 4px 12px 2px; min-height: 32px;
+  }
+
+  /* "Pay with" — phones only (on desktop people scan the QR with their phone) */
+  .apps { display: none; margin-top: 14px; }
+  .apps[data-on] { display: block; }
+  .apps-lbl { font-size: 15px; color: var(--chalk-dim); margin-bottom: 6px; }
+  .apps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .app {
+    display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 4px 6px 2px;
+    border-radius: 10px; font-family: 'Trebuchet MS', system-ui, sans-serif; font-size: 15px; font-weight: 700;
+    line-height: 1.1; text-decoration: none; box-shadow: 0 3px 0 rgba(0,0,0,.35);
+  }
+  .app:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.35); }
+  .app.pe { background: #5f259f; color: #fff; }
+  .app.gp { background: #fff; color: #1f1f1f; }
+  .app.pt { background: #00baf2; color: #002e6e; }
+  .other { display: inline-block; margin-top: 10px; font-size: 15px; color: var(--chalk-dim); }
+
+  .foot { margin: 14px 0 0; font-size: 14px; color: var(--chalk-dim); }
+  .foot a { color: var(--yellow); }
+
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+
+  /* small iframes */
+  @media (max-width: 340px), (max-height: 560px) {
+    body { padding: 8px; }
+    .board { border-width: 8px; padding: 12px 12px 10px; }
+    .cup { width: 48px; height: 54px; }
+    h1 { font-size: 24px; }
+    .sub { display: none; }
+    .qr { max-width: 180px; }
+    .amt { gap: 6px; font-size: 15px; }
+    .amt b { font-size: 26px; }
+    .reroll { font-size: 12px; padding: 2px 8px 0; }
+    .chalkline { margin: 8px 0 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .steam path { animation: none; opacity: .6; } }
+</style>
+</head>
+<body>
+<main class="board" aria-labelledby="title">
+  <svg class="cup" viewBox="0 0 64 72" aria-hidden="true">
+    <g class="steam">
+      <path d="M22 22c-4-5 4-8 0-14"/>
+      <path d="M32 22c-4-5 4-8 0-14"/>
+      <path d="M42 22c-4-5 4-8 0-14"/>
+    </g>
+    <path d="M12 28h40l-5 38a4 4 0 0 1-4 3H21a4 4 0 0 1-4-3z" fill="rgba(255,255,255,.18)" stroke="#f4f1e8" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M15.5 40h33l-3.6 25.5a3 3 0 0 1-3 2.5H22.1a3 3 0 0 1-3-2.5z" fill="#c98a4b"/>
+    <path d="M15.5 40h33" stroke="#f3d9b1" stroke-width="2.5"/>
+  </svg>
+
+  <h1 id="title">Buy me a chai</h1>
+  <p class="by">with love, <b id="name">Ali Anwar</b></p>
+  <p class="sub">If something I built saved you time, a cutting chai keeps the next one coming.</p>
+
+  <svg class="chalkline" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M2 5 Q25 3 50 6 T98 4" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+  </svg>
+
+  <div class="amt">
+    <span>Today's chai: <b id="amt" aria-live="polite">₹25</b></span>
+    <button type="button" class="reroll" id="reroll" aria-label="Pick another chai price">↻ new price</button>
+  </div>
+
+  <svg class="qr" id="qr" viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="UPI QR code">
+    <rect id="qrBg" width="45" height="45" fill="#fff"/><path id="qrPath" fill="#1a1410" d=""/>
+  </svg>
+  <p class="scan">Scan with any UPI app</p>
+
+  <div class="upi"><span id="upiId">7018002648@ybl</span><button type="button" class="copy" id="copy">Copy</button></div>
+
+  <div class="apps" id="apps">
+    <div class="apps-lbl" id="appsLbl">or pay with</div>
+    <div class="apps-row">
+      <a class="app pe" data-app="phonepe" href="#" target="_top">PhonePe</a>
+      <a class="app gp" data-app="gpay" href="#" target="_top">Google Pay</a>
+      <a class="app pt" data-app="paytm" href="#" target="_top">Paytm</a>
+    </div>
+    <a class="other" data-app="other" href="#" target="_top">Other UPI app</a>
+  </div>
+
+  <p class="foot">Thank you! ☕ &middot; <a href="https://devdunia.com" target="_blank" rel="noopener">devdunia.com</a></p>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+
+  /* ---------- who gets the chai ---------- */
+  const PAYEE = { name: 'Ali Anwar', upi: '7018002648@ybl', note: 'Chai for Ali', min: 20, max: 30 };
+
+  const qrPath = (text) => {
+    const T = { 1: [16, 10, 1], 2: [28, 16, 1], 3: [44, 26, 1], 4: [64, 18, 2], 5: [86, 24, 2], 6: [108, 16, 4] };
+    const AL = { 1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34] };
+    const EXP = new Array(512), LOG = new Array(256);
+    for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+    const mul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+    const ecc = (data, n) => {
+      let g = [1];
+      for (let i = 0; i < n; i++) { const ng = new Array(g.length + 1).fill(0); g.forEach((c, j) => { ng[j] ^= c; ng[j + 1] ^= mul(c, EXP[i]); }); g = ng; }
+      const msg = data.concat(new Array(n).fill(0));
+      for (let i = 0; i < data.length; i++) { const c = msg[i]; if (c) for (let j = 1; j < g.length; j++) msg[i + j] ^= mul(g[j], c); }
+      return msg.slice(data.length);
+    };
+    const bytes = Array.from(new TextEncoder().encode(text));
+    let ver = 1;
+    while (ver < 6 && 12 + 8 * bytes.length > T[ver][0] * 8) ver++;   // 4-bit mode + 8-bit length + data
+    const [total, ecn, nb] = T[ver];
+    let bits = '0100' + bytes.length.toString(2).padStart(8, '0') + bytes.map(b => b.toString(2).padStart(8, '0')).join('');
+    bits += '0'.repeat(Math.min(4, total * 8 - bits.length)); bits += '0'.repeat((8 - bits.length % 8) % 8);
+    const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(parseInt(bits.slice(i, i + 8), 2));
+    for (let k = 0; cw.length < total; k++) cw.push(k % 2 ? 0x11 : 0xec);
+    const bs = total / nb, blocks = [], ecs = [];
+    for (let i = 0; i < nb; i++) { blocks.push(cw.slice(i * bs, (i + 1) * bs)); ecs.push(ecc(blocks[i], ecn)); }
+    const out = [];
+    for (let i = 0; i < bs; i++) blocks.forEach(b => out.push(b[i]));
+    for (let i = 0; i < ecn; i++) ecs.forEach(e => out.push(e[i]));
+    const stream = out.map(b => b.toString(2).padStart(8, '0')).join('');
+    const n = 17 + 4 * ver;
+    const MASKS = [(r, c) => (r + c) % 2 === 0, (r) => r % 2 === 0, (r, c) => c % 3 === 0, (r, c) => (r + c) % 3 === 0,
+      (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0, (r, c) => (r * c) % 2 + (r * c) % 3 === 0,
+      (r, c) => ((r * c) % 2 + (r * c) % 3) % 2 === 0, (r, c) => ((r + c) % 2 + (r * c) % 3) % 2 === 0];
+    const build = (mask) => {
+      const M = Array.from({ length: n }, () => new Array(n).fill(null));
+      const finder = (r, c) => { for (let dr = -1; dr < 8; dr++) for (let dc = -1; dc < 8; dc++) {
+        const rr = r + dr, cc = c + dc; if (rr < 0 || cc < 0 || rr >= n || cc >= n) continue;
+        M[rr][cc] = ((dr >= 0 && dr <= 6 && (dc === 0 || dc === 6)) || (dc >= 0 && dc <= 6 && (dr === 0 || dr === 6)) || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)) ? 1 : 0; } };
+      finder(0, 0); finder(0, n - 7); finder(n - 7, 0);
+      for (let i = 8; i < n - 8; i++) M[6][i] = M[i][6] = i % 2 ? 0 : 1;
+      for (const r of AL[ver]) for (const c of AL[ver]) { if (M[r][c] !== null) continue;
+        for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) M[r + dr][c + dc] = Math.max(Math.abs(dr), Math.abs(dc)) !== 1 ? 1 : 0; }
+      M[4 * ver + 9][8] = 1;
+      const f1 = [[8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8], [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]];
+      const f2 = [[n - 1, 8], [n - 2, 8], [n - 3, 8], [n - 4, 8], [n - 5, 8], [n - 6, 8], [n - 7, 8],
+        [8, n - 8], [8, n - 7], [8, n - 6], [8, n - 5], [8, n - 4], [8, n - 3], [8, n - 2], [8, n - 1]];
+      f1.concat(f2).forEach(([r, c]) => { M[r][c] = 0; });
+      const res = M.map(row => row.map(v => v !== null));
+      let idx = 0;
+      for (let c = n - 1, up = true; c > 0; c -= 2, up = !up) {
+        if (c === 6) c--;
+        for (let k = 0; k < n; k++) { const r = up ? n - 1 - k : k;
+          for (const cc of [c, c - 1]) { if (res[r][cc]) continue;
+            const b = idx < stream.length ? +stream[idx] : 0; idx++;
+            M[r][cc] = b ^ (MASKS[mask](r, cc) ? 1 : 0); } }
+      }
+      let v = mask << 10; for (let i = 14; i >= 10; i--) if (v & (1 << i)) v ^= 0x537 << (i - 10);
+      const f = ((mask << 10) | v) ^ 0x5412;    // ECC level M = 00
+      for (let i = 0; i < 15; i++) { const bit = (f >> (14 - i)) & 1; M[f1[i][0]][f1[i][1]] = bit; M[f2[i][0]][f2[i][1]] = bit; }
+      return M;
+    };
+    const penalty = (M) => {
+      let p = 0;
+      for (const grid of [M, M[0].map((_, c) => M.map(r => r[c]))]) for (const row of grid) {
+        let run = 1;
+        for (let i = 1; i <= n; i++) { if (i < n && row[i] === row[i - 1]) run++; else { if (run >= 5) p += run - 2; run = 1; } }
+        const s = row.join(''); p += 40 * ((s.match(/10111010000/g) || []).length + (s.match(/00001011101/g) || []).length);
+      }
+      for (let r = 0; r < n - 1; r++) for (let c = 0; c < n - 1; c++) if (M[r][c] === M[r + 1][c] && M[r][c] === M[r][c + 1] && M[r][c] === M[r + 1][c + 1]) p += 3;
+      const dark = M.flat().reduce((a, b) => a + b, 0); p += 10 * Math.floor(Math.abs(dark * 20 - n * n * 10) / (n * n));
+      return p;
+    };
+    let best = null, bestP = Infinity;
+    for (let m = 0; m < 8; m++) { const M = build(m), pp = penalty(M); if (pp < bestP) { bestP = pp; best = M; } }
+    let d = '';
+    best.forEach((row, r) => row.forEach((v, c) => { if (v) d += `M${c + 4} ${r + 4}h1v1h-1z`; }));
+    return { d, size: n + 8 };
+  };
+
+  /* ---------- pay links ---------- */
+  const UA = navigator.userAgent;
+  const IS_ANDROID = /Android/i.test(UA);
+  const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (IS_ANDROID || IS_IOS) $('apps').setAttribute('data-on', '');
+
+  // A bare upi:// link opens the phone's default UPI handler (often WhatsApp), so each
+  // button targets its app directly: package-pinned intents on Android, URL schemes on iOS.
+  const APPS = {
+    phonepe: { pkg: 'com.phonepe.app', ios: (q) => `phonepe://pay?${q}` },
+    gpay:    { pkg: 'com.google.android.apps.nbu.paisa.user', ios: (q) => `gpay://upi/pay?${q}` },
+    paytm:   { pkg: 'net.one97.paytm', ios: (q) => `paytmmp://pay?${q}` },
+  };
+
+  let amt = 0;
+
+  async function copyText(text, btn) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      ta.remove();
+    }
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+  }
+  function render(newAmt) {
+    amt = newAmt;
+    const q = `pa=${PAYEE.upi}&pn=${encodeURIComponent(PAYEE.name)}&am=${amt}.00&cu=INR&tn=${encodeURIComponent(PAYEE.note)}`;
+    const link = `upi://pay?${q}`;
+    const { d, size } = qrPath(link);
+    $('qrPath').setAttribute('d', d);
+    $('qr').setAttribute('viewBox', `0 0 ${size} ${size}`);
+    $('qrBg').setAttribute('width', size); $('qrBg').setAttribute('height', size);
+    $('qr').setAttribute('aria-label', `UPI QR code to pay ${PAYEE.name} ₹${amt}`);
+    $('amt').textContent = `₹${amt}`;
+    $('appsLbl').textContent = `or pay ₹${amt} with`;
+    document.querySelectorAll('#apps [data-app]').forEach((a) => {
+      const app = APPS[a.dataset.app];
+      a.setAttribute('href', !app ? link
+        : IS_ANDROID ? `intent://pay?${q}#Intent;scheme=upi;package=${app.pkg};end`
+        : app.ios(q));
+    });
+  }
+  // random whole rupees in [min, max], never the same price twice in a row
+  function randomAmt() {
+    const span = PAYEE.max - PAYEE.min + 1;
+    let a;
+    do { a = PAYEE.min + Math.floor(Math.random() * span); } while (span > 1 && a === amt);
+    return a;
+  }
+
+  $('name').textContent = PAYEE.name;
+  $('upiId').textContent = PAYEE.upi;
+  render(randomAmt());
+
+  $('reroll').addEventListener('click', () => render(randomAmt()));
+
+  $('copy').addEventListener('click', () => copyText(PAYEE.upi, $('copy')));
+})();
+</script>
+</body>
+</html>
