@@ -41,28 +41,73 @@
     display: grid; grid-template-columns: 1fr; gap: 2px;
   }
   .lbl { font-size: 17px; letter-spacing: 2px; text-transform: uppercase; color: #dfe8e1; }
-  /* Login time — big chalk hour : minute fields + AM/PM toggle, typed directly */
-  .login-time { display: flex; align-items: center; gap: 4px; font-size: 52px; min-height: 64px; }
-  .login-f {
-    width: 1.55em; font-family: 'Kalam', cursive; font-size: 1em; font-weight: 700; line-height: 1.1;
-    color: #ffffff; text-align: center; caret-color: #ffe9a8;
-    background: transparent; border: 0; border-bottom: 2px dashed rgba(255,255,255,.55); border-radius: 0;
-    padding: 2px 0 0; box-sizing: border-box;
+  /* Login time — three chalk scroll wheels (hour : minute  AM/PM) */
+  .login-time { position: relative; display: flex; align-items: center; gap: 2px; font-size: 52px; margin: 2px 0 4px; }
+  .login-time::before {   /* the selection band across the middle row */
+    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.15em; transform: translateY(-50%);
+    border-top: 2px dashed rgba(255,255,255,.28); border-bottom: 2px dashed rgba(255,255,255,.28);
+    pointer-events: none;
   }
-  .login-f::placeholder { color: rgba(255,255,255,.35); }
-  .login-f:hover { border-bottom-color: #ffe9a8; }
-  .login-f:focus { outline: none; border-bottom: 2px solid #ffe9a8; background: rgba(255,233,168,.08); }
-  .login-f.bad { border-bottom-color: #ff9e8c; color: #ff9e8c; }
-  .login-colon { font-weight: 700; line-height: 1; }
-  .login-ap {
-    margin-left: auto; font-family: 'Kalam', cursive; font-size: .5em; font-weight: 700; cursor: pointer;
-    color: #23302a; background: #ffe9a8; border: 0; padding: 4px 10px 2px; min-height: 36px;
-    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-    box-shadow: 0 2px 0 rgba(0,0,0,.3);
+  .wheel {
+    height: calc(1.15em * 2.4); padding: calc(1.15em * .7) 0; box-sizing: border-box;
+    overflow-y: scroll; scroll-snap-type: y mandatory; overscroll-behavior: contain;
+    scrollbar-width: none; touch-action: pan-y; cursor: grab; outline: none; border-radius: 8px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32%, #000 68%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 32%, #000 68%, transparent 100%);
   }
-  .login-ap:hover { background: #fff2c4; }
-  .login-ap:active { transform: translateY(1px); box-shadow: none; }
-  .login-ap:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 3px; }
+  .wheel::-webkit-scrollbar { display: none; }
+  .wheel.grabbing { cursor: grabbing; }
+  .wheel:focus-visible { background: rgba(255,233,168,.1); }
+  .wh-h, .wh-m { width: 1.45em; }
+  .wh-ap { width: 1.7em; margin-left: auto; }
+  .wh-item {
+    height: 1.15em; line-height: 1.15em; text-align: center; scroll-snap-align: center;
+    font-weight: 700; color: rgba(255,255,255,.3); user-select: none; -webkit-user-select: none;
+    transition: color .15s;
+  }
+  .wh-item.on { color: #ffffff; }
+  .wh-ap .wh-item span { font-size: .5em; letter-spacing: 1px; }
+  .wh-ap .wh-item.on span {
+    color: #23302a; background: #ffe9a8; padding: .15em .45em .05em;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; box-shadow: 0 2px 0 rgba(0,0,0,.3);
+  }
+  .login-time.unset .wh-item.on { color: rgba(255,255,255,.55); }
+  .login-time.unset .wh-ap .wh-item.on span { background: rgba(255,233,168,.55); }
+  .login-colon { font-weight: 700; line-height: 1; margin-top: -.12em; }
+  @media (prefers-reduced-motion: reduce) { .wh-item { transition: none; } }
+
+  /* ---------- Buy me a chai (UPI) ---------- */
+  .chai-btn {
+    justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+    font-family: 'Kalam', cursive; font-size: 18px; font-weight: 700; cursor: pointer;
+    color: #ffe9a8; background: transparent; border: 1.5px dashed rgba(255,233,168,.6);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 4px 14px 2px; min-height: 40px;
+  }
+  .chai-btn:hover { background: rgba(255,233,168,.1); border-style: solid; }
+  .chai-btn:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 3px; }
+  .chai-dlg {
+    padding: 0; border: 10px solid #7a4a25; border-radius: 8px; color: #f4f1e8; font-family: 'Kalam', cursive;
+    background: #23302a radial-gradient(ellipse at 30% 15%, rgba(255,255,255,.08), transparent 60%);
+    box-shadow: inset 0 0 0 2px #5b3519, 0 20px 50px rgba(0,0,0,.55);
+    width: min(300px, calc(100vw - 32px)); box-sizing: border-box; text-align: center;
+  }
+  .chai-dlg::backdrop { background: rgba(10,14,12,.55); }
+  .chai-in { position: relative; padding: 14px 18px 16px; }
+  .chai-x { position: absolute; top: 4px; right: 6px; width: 40px; height: 40px; font-size: 26px; line-height: 1; color: #f4f1e8; background: none; border: 0; cursor: pointer; }
+  .chai-x:focus-visible, .chai-dlg a:focus-visible, .chai-copy:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 2px; }
+  .chai-dlg h2 { margin: 0; padding: 0 26px; font-size: 22px; color: #ffe9a8; white-space: nowrap; }
+  .chai-dlg p { margin: 2px 0 10px; font-size: 15px; color: #dfe8e1; }
+  .chai-qr { display: block; width: 100%; max-width: 220px; margin: 0 auto; background: #fff; border-radius: 8px; padding: 6px; box-sizing: border-box; }
+  .chai-id { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; font-size: 19px; font-weight: 700; }
+  .chai-copy {
+    font-family: 'Kalam', cursive; font-size: 14px; font-weight: 700; cursor: pointer; color: #23302a; background: #ffe9a8;
+    border: 0; border-radius: 6px; padding: 4px 10px 2px; min-height: 32px;
+  }
+  .chai-pay {
+    display: none; margin-top: 10px; padding: 8px 12px 6px; border-radius: 8px; font-size: 18px; font-weight: 700;
+    color: #23302a; background: #ffe9a8; text-decoration: none;
+  }
+  @media (pointer: coarse) { .chai-pay { display: block; } }
   .logout { font-size: 58px; font-weight: 700; line-height: 1.05; color: #ffe9a8; margin-top: 2px; white-space: nowrap; }
   .remain { font-size: 24px; line-height: 1.2; margin-top: 6px; }
   .chalkline { display: block; width: 100%; height: 12px; margin: 6px 0 2px; }
@@ -75,7 +120,7 @@
   @media (max-width: 1180px) and (min-width: 701px) {
     .board { width: 290px; right: 16px; }
     .frame { padding: 14px 18px 16px; border-width: 10px; }
-    .login-time { font-size: 44px; min-height: 56px; }
+    .login-time { font-size: 44px; }
     .logout { font-size: 50px; }
     .remain, .note { font-size: 21px; }
   }
@@ -90,7 +135,7 @@
       grid-template-columns: 1fr 1fr; column-gap: 16px; row-gap: 2px; align-content: center;
       max-width: 760px; margin: 0 auto;
     }
-    .remain, .chalkline, .note, .shoplinks { grid-column: 1 / -1; }
+    .remain, .chalkline, .note, .shoplinks, .chai-btn { grid-column: 1 / -1; }
     .logout { font-size: clamp(32px, 9vw, 46px); }
     .login-time { font-size: clamp(28px, 8vw, 36px); }
     .lbl { font-size: 15px; }
@@ -123,6 +168,7 @@
     .logout { font-size: 30px; }
     .remain, .note { font-size: 15px; }
     .chalkline { margin: 3px 0 0; }
+    .chai-btn { font-size: 14px; min-height: 32px; margin-top: 4px; padding: 2px 10px 0; }
   }
 </style>
 </head>
@@ -140,11 +186,11 @@
   <div class="frame">
     <div class="login-wrap">
       <span class="lbl" id="loginLbl">Login</span>
-      <div class="login-time" role="group" aria-labelledby="loginLbl">
-        <input class="login-f" id="loginH" type="text" inputmode="numeric" maxlength="2" placeholder="--" autocomplete="off" aria-label="Login hour, 1 to 12">
+      <div class="login-time unset" id="loginTime" role="group" aria-labelledby="loginLbl">
+        <div class="wheel wh-h" id="whH"></div>
         <span class="login-colon" aria-hidden="true">:</span>
-        <input class="login-f" id="loginM" type="text" inputmode="numeric" maxlength="2" placeholder="--" autocomplete="off" aria-label="Login minute, 00 to 59">
-        <button type="button" class="login-ap" id="loginAP">AM</button>
+        <div class="wheel wh-m" id="whM"></div>
+        <div class="wheel wh-ap" id="whA"></div>
       </div>
       <input id="login" type="time" hidden tabindex="-1" aria-hidden="true">
     </div>
@@ -152,12 +198,13 @@
       <span class="lbl">Logout</span>
       <span class="logout" id="logout" aria-live="polite">--:--</span>
     </div>
-    <div class="remain" id="remain">Type your login time above</div>
+    <div class="remain" id="remain">Spin the wheels to set your login time</div>
     <svg class="chalkline" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
       <path d="M2 6 Q25 4 50 7 T98 5" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
       <path id="bar" d="M2 6 Q25 4 50 7 T98 5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
     </svg>
     <div class="note" id="note"></div>
+    <button type="button" class="chai-btn" id="chaiBtn" aria-haspopup="dialog">&#x2615; Buy me a chai</button>
     <nav class="shoplinks" aria-label="Links">
       <a class="sl-gh" href="https://github.com/echobash" target="_blank" rel="noopener">GitHub<small>/echobash</small></a>
       <a class="sl-li" href="https://www.linkedin.com/in/echobash" target="_blank" rel="noopener">LinkedIn<small>/in/echobash</small></a>
@@ -165,6 +212,17 @@
     </nav>
   </div>
 </aside>
+
+<dialog class="chai-dlg" id="chaiDlg" aria-labelledby="chaiTitle">
+  <div class="chai-in">
+    <button type="button" class="chai-x" id="chaiClose" aria-label="Close">&times;</button>
+    <h2 id="chaiTitle">&#x2615; Buy me a chai</h2>
+    <p>Liked Chalo? Scan with any UPI app.</p>
+    <svg class="chai-qr" viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="UPI QR code for 7018002648@ybl"><rect width="45" height="45" fill="#fff"/><path fill="#1a1410" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM37 4h1v1h-1zM38 4h1v1h-1zM39 4h1v1h-1zM40 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM38 6h1v1h-1zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM29 7h1v1h-1zM31 7h1v1h-1zM32 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM37 7h1v1h-1zM38 7h1v1h-1zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM38 8h1v1h-1zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM31 9h1v1h-1zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM37 10h1v1h-1zM38 10h1v1h-1zM39 10h1v1h-1zM40 10h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM31 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM34 12h1v1h-1zM35 12h1v1h-1zM36 12h1v1h-1zM37 12h1v1h-1zM38 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM25 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM35 13h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM24 14h1v1h-1zM28 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM39 14h1v1h-1zM40 14h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM25 15h1v1h-1zM28 15h1v1h-1zM31 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM37 15h1v1h-1zM40 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM32 16h1v1h-1zM34 16h1v1h-1zM35 16h1v1h-1zM36 16h1v1h-1zM38 16h1v1h-1zM40 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM30 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM37 17h1v1h-1zM38 17h1v1h-1zM39 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM28 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM33 18h1v1h-1zM35 18h1v1h-1zM39 18h1v1h-1zM40 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM32 19h1v1h-1zM37 19h1v1h-1zM39 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM14 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM31 20h1v1h-1zM34 20h1v1h-1zM35 20h1v1h-1zM36 20h1v1h-1zM38 20h1v1h-1zM40 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM32 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM38 21h1v1h-1zM39 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM36 22h1v1h-1zM39 22h1v1h-1zM40 22h1v1h-1zM6 23h1v1h-1zM11 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM31 23h1v1h-1zM33 23h1v1h-1zM35 23h1v1h-1zM39 23h1v1h-1zM40 23h1v1h-1zM4 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM34 24h1v1h-1zM36 24h1v1h-1zM37 24h1v1h-1zM39 24h1v1h-1zM40 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM24 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM35 25h1v1h-1zM37 25h1v1h-1zM38 25h1v1h-1zM4 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM33 26h1v1h-1zM37 26h1v1h-1zM38 26h1v1h-1zM39 26h1v1h-1zM40 26h1v1h-1zM4 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM37 27h1v1h-1zM5 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM33 28h1v1h-1zM34 28h1v1h-1zM36 28h1v1h-1zM37 28h1v1h-1zM38 28h1v1h-1zM39 28h1v1h-1zM40 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM37 29h1v1h-1zM38 29h1v1h-1zM39 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM31 30h1v1h-1zM34 30h1v1h-1zM36 30h1v1h-1zM39 30h1v1h-1zM40 30h1v1h-1zM4 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM25 31h1v1h-1zM31 31h1v1h-1zM34 31h1v1h-1zM39 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM20 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM29 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM37 32h1v1h-1zM39 32h1v1h-1zM40 32h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM20 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM26 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM30 33h1v1h-1zM32 33h1v1h-1zM36 33h1v1h-1zM38 33h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM9 34h1v1h-1zM10 34h1v1h-1zM13 34h1v1h-1zM16 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM21 34h1v1h-1zM26 34h1v1h-1zM28 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM38 34h1v1h-1zM40 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM13 35h1v1h-1zM15 35h1v1h-1zM16 35h1v1h-1zM17 35h1v1h-1zM18 35h1v1h-1zM20 35h1v1h-1zM21 35h1v1h-1zM22 35h1v1h-1zM23 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM27 35h1v1h-1zM30 35h1v1h-1zM31 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM37 35h1v1h-1zM4 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM16 36h1v1h-1zM20 36h1v1h-1zM23 36h1v1h-1zM25 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM30 36h1v1h-1zM31 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1zM34 36h1v1h-1zM35 36h1v1h-1zM36 36h1v1h-1zM37 36h1v1h-1zM38 36h1v1h-1zM40 36h1v1h-1zM4 37h1v1h-1zM6 37h1v1h-1zM7 37h1v1h-1zM8 37h1v1h-1zM10 37h1v1h-1zM12 37h1v1h-1zM13 37h1v1h-1zM14 37h1v1h-1zM15 37h1v1h-1zM17 37h1v1h-1zM19 37h1v1h-1zM22 37h1v1h-1zM24 37h1v1h-1zM25 37h1v1h-1zM27 37h1v1h-1zM28 37h1v1h-1zM30 37h1v1h-1zM33 37h1v1h-1zM34 37h1v1h-1zM35 37h1v1h-1zM36 37h1v1h-1zM38 37h1v1h-1zM40 37h1v1h-1zM4 38h1v1h-1zM6 38h1v1h-1zM7 38h1v1h-1zM8 38h1v1h-1zM10 38h1v1h-1zM12 38h1v1h-1zM13 38h1v1h-1zM14 38h1v1h-1zM17 38h1v1h-1zM18 38h1v1h-1zM19 38h1v1h-1zM20 38h1v1h-1zM22 38h1v1h-1zM23 38h1v1h-1zM25 38h1v1h-1zM28 38h1v1h-1zM29 38h1v1h-1zM31 38h1v1h-1zM35 38h1v1h-1zM37 38h1v1h-1zM38 38h1v1h-1zM39 38h1v1h-1zM40 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM14 39h1v1h-1zM15 39h1v1h-1zM18 39h1v1h-1zM19 39h1v1h-1zM23 39h1v1h-1zM24 39h1v1h-1zM25 39h1v1h-1zM27 39h1v1h-1zM28 39h1v1h-1zM31 39h1v1h-1zM32 39h1v1h-1zM34 39h1v1h-1zM35 39h1v1h-1zM36 39h1v1h-1zM40 39h1v1h-1zM4 40h1v1h-1zM5 40h1v1h-1zM6 40h1v1h-1zM7 40h1v1h-1zM8 40h1v1h-1zM9 40h1v1h-1zM10 40h1v1h-1zM12 40h1v1h-1zM13 40h1v1h-1zM14 40h1v1h-1zM15 40h1v1h-1zM16 40h1v1h-1zM17 40h1v1h-1zM19 40h1v1h-1zM21 40h1v1h-1zM23 40h1v1h-1zM26 40h1v1h-1zM29 40h1v1h-1zM33 40h1v1h-1zM35 40h1v1h-1zM36 40h1v1h-1zM39 40h1v1h-1zM40 40h1v1h-1z"/></svg>
+    <div class="chai-id"><span id="chaiUpi">7018002648@ybl</span><button type="button" class="chai-copy" id="chaiCopy">Copy</button></div>
+    <a class="chai-pay" href="upi://pay?pa=7018002648@ybl&amp;pn=Ali%20Anwar&amp;cu=INR&amp;tn=Chai%20for%20Chalo">Open UPI app</a>
+  </div>
+</dialog>
 
 <script>
 (() => {
@@ -211,68 +269,134 @@ function loadLogin() {
   syncLoginFields();
 }
 
-/* ---------- Login time: hour / minute / AM-PM fields ----------
-   Type the hour (1–12) and minute (00–59); tap AM/PM to flip it (or press
-   A / P). As soon as the time is valid it's written into the hidden
-   <input type="time"> and 'input' fires, so storage + tick() run unchanged. */
-const fH = $('loginH'), fM = $('loginM'), fAP = $('loginAP');
-let isPM = new Date().getHours() >= 12;
+/* ---------- Login time: scroll wheels (hour / minute / AM-PM) ----------
+   Spin a wheel (touch swipe, mouse wheel, drag), tap a faded value to jump to
+   it, or focus a wheel and use the arrow keys. The hidden <input type="time">
+   stays the source of truth: wheels write HH:MM into it and fire 'input', so
+   storage + tick() run unchanged. */
+let syncLoginFields = () => {};
+{
+  const lt = $('loginTime');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  let touched = false;   // nothing is saved until the user actually touches a wheel
+  const markTouched = () => { touched = true; lt.classList.remove('unset'); };
 
-function paintAP() {
-  fAP.textContent = isPM ? 'PM' : 'AM';
-  fAP.setAttribute('aria-label', `${isPM ? 'PM' : 'AM'} — switch to ${isPM ? 'AM' : 'PM'}`);
-}
-function syncLoginFields() {
-  if (input.value) {
-    const [H, M] = input.value.split(':').map(Number);
-    fH.value = H % 12 || 12; fM.value = pad(M); isPM = H >= 12;
-  } else { fH.value = ''; fM.value = ''; }
-  fH.classList.remove('bad'); fM.classList.remove('bad');
-  paintAP();
-}
-function commitLogin() {
-  const hs = fH.value, ms = fM.value, h = +hs, m = +ms;
-  const hOk = hs !== '' && h >= 1 && h <= 12, mOk = ms !== '' && m >= 0 && m <= 59;
-  // wait for the second minute digit ("3" → "30"); blur pads a lone digit first
-  const mDone = mOk && (ms.length === 2 || document.activeElement !== fM);
-  fH.classList.toggle('bad', hs !== '' && !hOk);
-  fM.classList.toggle('bad', ms !== '' && !mOk);
-  let v = null;
-  if (hOk && mDone) v = `${pad((h % 12) + (isPM ? 12 : 0))}:${pad(m)}`;
-  else if (hs === '' && ms === '') v = '';
-  if (v === null || v === input.value) return;
-  input.value = v;
-  input.dispatchEvent(new Event('input'));
+  function makeWheel(el, labels, name) {
+    el.innerHTML = labels.map((l, i) => `<div class="wh-item" data-i="${i}"><span>${l}</span></div>`).join('');
+    el.setAttribute('role', 'spinbutton'); el.tabIndex = 0;
+    el.setAttribute('aria-label', name);
+    el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', labels.length - 1);
+    const items = el.children, last = labels.length - 1;
+    const ih = () => items[0].offsetHeight || 1;
+    const cur = () => Math.max(0, Math.min(last, Math.round(el.scrollTop / ih())));
+    let shown = -1, tgt = -1;
+    function paint() {
+      const i = cur();
+      if (i === shown) return;
+      if (shown >= 0) items[shown].classList.remove('on');
+      items[i].classList.add('on'); shown = i;
+      el.setAttribute('aria-valuenow', i); el.setAttribute('aria-valuetext', labels[i]);
+    }
+    function go(i, smooth) {
+      tgt = Math.max(0, Math.min(last, i));
+      el.scrollTo({ top: tgt * ih(), behavior: smooth && !rm.matches ? 'smooth' : 'auto' });
+    }
+    el.addEventListener('scroll', () => {
+      paint();
+      if (cur() === tgt) tgt = -1;
+      if (touched) commitWheels();
+    }, { passive: true });
+
+    // mouse wheel / trackpad: one notch = one step, even mid-animation
+    let acc = 0;
+    el.addEventListener('wheel', (e) => {
+      e.preventDefault(); markTouched();
+      acc += e.deltaY;
+      if (Math.abs(acc) >= 30) { go((tgt >= 0 ? tgt : cur()) + Math.sign(acc), true); acc = 0; }
+    }, { passive: false });
+
+    // mouse drag (touch uses native scrolling + snap)
+    let drag = null, suppressClick = false;
+    el.addEventListener('pointerdown', (e) => {
+      markTouched();
+      if (e.pointerType !== 'mouse') return;
+      drag = { y: e.clientY, top: el.scrollTop, moved: false };
+      el.setPointerCapture(e.pointerId);
+      el.style.scrollSnapType = 'none'; el.classList.add('grabbing');
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dy = e.clientY - drag.y;
+      if (Math.abs(dy) > 3) drag.moved = true;
+      el.scrollTop = drag.top - dy;
+    });
+    const endDrag = () => {
+      if (!drag) return;
+      suppressClick = drag.moved; drag = null;
+      el.style.scrollSnapType = ''; el.classList.remove('grabbing');
+      if (suppressClick) go(cur(), true);
+    };
+    el.addEventListener('pointerup', endDrag); el.addEventListener('pointercancel', endDrag);
+
+    // tap a value to jump to it (tapping the centre one also confirms it)
+    el.addEventListener('click', (e) => {
+      if (suppressClick) { suppressClick = false; return; }
+      // work out the row from the click position (pointer capture retargets the click to the wheel)
+      const r = el.getBoundingClientRect(), pt = parseFloat(getComputedStyle(el).paddingTop) || 0;
+      const i = Math.floor((e.clientY - r.top + el.scrollTop - pt) / ih());
+      if (i < 0 || i > last) return;
+      markTouched(); go(i, true); commitWheels();
+    });
+
+    el.addEventListener('keydown', (e) => {
+      const d = { ArrowDown: 1, ArrowUp: -1, PageDown: 5, PageUp: -5 }[e.key];
+      let i;
+      if (d) i = (tgt >= 0 ? tgt : cur()) + d;
+      else if (e.key === 'Home') i = 0;
+      else if (e.key === 'End') i = last;
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); markTouched(); commitWheels(); return; }
+      else return;
+      e.preventDefault(); markTouched(); go(i, true);
+    });
+    return { get: () => (tgt >= 0 ? tgt : cur()), set: (i) => { go(i, false); tgt = -1; paint(); }, paint };
+  }
+
+  const wH = makeWheel($('whH'), Array.from({ length: 12 }, (_, i) => String(i + 1)), 'Login hour');
+  const wM = makeWheel($('whM'), Array.from({ length: 60 }, (_, i) => pad(i)), 'Login minute');
+  const wA = makeWheel($('whA'), ['AM', 'PM'], 'AM or PM');
+
+  function commitWheels() {
+    const h = wH.get() + 1, m = wM.get(), pm = wA.get() === 1;
+    const v = `${pad((h % 12) + (pm ? 12 : 0))}:${pad(m)}`;
+    if (v === input.value) return;
+    input.value = v;
+    input.dispatchEvent(new Event('input'));
+  }
+
+  // Put the wheels on the saved time, or on "now" (dimmed, unsaved) when nothing is set yet.
+  syncLoginFields = () => {
+    const n = new Date();
+    const [H, M] = (input.value || `${pad(n.getHours())}:${pad(n.getMinutes())}`).split(':').map(Number);
+    touched = !!input.value;
+    lt.classList.toggle('unset', !input.value);
+    wH.set((H % 12 || 12) - 1); wM.set(M); wA.set(H >= 12 ? 1 : 0);
+  };
 }
 
-fH.addEventListener('input', () => {
-  fH.value = fH.value.replace(/\D/g, '').slice(0, 2);
-  // "2"–"9" can only be a one-digit hour, and two digits means the hour is done
-  if ((fH.value.length === 1 && +fH.value > 1) || fH.value.length === 2) { fM.focus(); fM.select(); }
-  if (fH.value && !fM.value) fM.value = '';
-  commitLogin();
-});
-fM.addEventListener('input', () => {
-  fM.value = fM.value.replace(/\D/g, '').slice(0, 2);
-  commitLogin();
-});
-fM.addEventListener('blur', () => { if (fM.value.length === 1) { fM.value = pad(+fM.value); commitLogin(); } });
-fM.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && fM.value === '') { e.preventDefault(); fH.focus(); } });
-[fH, fM].forEach((f) => {
-  f.addEventListener('focus', () => f.select());
-  f.addEventListener('keydown', (e) => {
-    const k = e.key.toLowerCase();
-    if (k === 'a' || k === 'p') { e.preventDefault(); isPM = k === 'p'; paintAP(); commitLogin(); return; }
-    const step = { ArrowUp: 1, ArrowDown: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    if (f === fH) fH.value = (((+fH.value || (step > 0 ? 12 : 1)) - 1 + step + 12) % 12) + 1;
-    else { fM.value = pad(((+fM.value || 0) + step + 60) % 60); }
-    commitLogin();
+/* ---------- Buy me a chai (UPI QR) ---------- */
+{
+  const dlg = $('chaiDlg'), btn = $('chaiBtn'), copy = $('chaiCopy'), upi = $('chaiUpi');
+  btn.addEventListener('click', () => { if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', ''); });
+  $('chaiClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });   // backdrop
+  dlg.addEventListener('close', () => btn.focus());
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(upi.textContent); }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(upi); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); }
+    copy.textContent = 'Copied!';
+    setTimeout(() => { copy.textContent = 'Copy'; }, 1500);
   });
-});
-fAP.addEventListener('click', () => { isPM = !isPM; paintAP(); commitLogin(); });
-paintAP();
+}
 
 input.addEventListener('input', () => {
   const v = input.value;
@@ -297,7 +421,7 @@ function tick() {
   if (!loginAt) {
     p = 'idle';
     outLogout.textContent = '--:--';
-    outRemain.textContent = 'Type your login time above';
+    outRemain.textContent = 'Spin the wheels to set your login time';
     outNote.textContent = '';
   } else {
     const logoutAt = new Date(loginAt.getTime() + SHIFT_MINUTES * 60000);
