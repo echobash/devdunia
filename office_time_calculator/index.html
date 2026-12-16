@@ -47,7 +47,8 @@
     padding: 0 2px; min-height: 44px; width: 100%; box-sizing: border-box; color-scheme: dark;
   }
   .board input:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 3px; }
-  .board input::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .7; cursor: pointer; }
+  .board input { cursor: pointer; }
+  .board input::-webkit-calendar-picker-indicator { opacity: .85; cursor: pointer; }
   .logout { font-size: 44px; font-weight: 700; line-height: 1.05; color: #ffe9a8; margin-top: 2px; white-space: nowrap; }
   .remain { font-size: 20px; line-height: 1.2; margin-top: 6px; }
   .chalkline { display: block; width: 100%; height: 12px; margin: 6px 0 2px; }
@@ -178,6 +179,13 @@ function loadLogin() {
   }
   if (loginAt) input.value = `${pad(loginAt.getHours())}:${pad(loginAt.getMinutes())}`;
 }
+
+// Open the native time dropdown when the field itself is clicked, not just the clock icon.
+input.addEventListener('click', () => {
+  if (typeof input.showPicker === 'function') {
+    try { input.showPicker(); } catch (e) {}
+  }
+});
 
 input.addEventListener('input', () => {
   const v = input.value;
