@@ -18,7 +18,7 @@
 
   /* ---------- Chalkboard (the whole calculator) ---------- */
   .board {
-    position: fixed; top: 18px; right: 26px; width: 260px; z-index: 2;
+    position: fixed; top: 18px; right: 26px; width: 340px; z-index: 2;
     font-family: 'Kalam', cursive; color: #f4f1e8;
     transform: rotate(-2deg); transform-origin: 50% 0;
   }
@@ -35,27 +35,50 @@
     background-image:
       radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.07), transparent 55%),
       radial-gradient(ellipse at 80% 85%, rgba(255,255,255,.05), transparent 50%);
-    border: 10px solid #7a4a25; border-radius: 6px;
+    border: 12px solid #7a4a25; border-radius: 6px;
     box-shadow: inset 0 0 0 2px #5b3519, 0 14px 30px rgba(0,0,0,.45);
-    padding: 12px 16px 14px;
+    padding: 16px 22px 18px;
     display: grid; grid-template-columns: 1fr; gap: 2px;
   }
-  .lbl { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: #dfe8e1; }
-  .board input {
-    font-family: 'Kalam', cursive; font-size: 28px; font-weight: 700; color: #ffffff;
-    background: transparent; border: 0; border-bottom: 2px dashed rgba(255,255,255,.55);
-    padding: 0 2px; min-height: 44px; width: 100%; box-sizing: border-box; color-scheme: dark;
+  .lbl { font-size: 17px; letter-spacing: 2px; text-transform: uppercase; color: #dfe8e1; }
+  /* Login time — big chalk hour : minute fields + AM/PM toggle, typed directly */
+  .login-time { display: flex; align-items: center; gap: 4px; font-size: 52px; min-height: 64px; }
+  .login-f {
+    width: 1.55em; font-family: 'Kalam', cursive; font-size: 1em; font-weight: 700; line-height: 1.1;
+    color: #ffffff; text-align: center; caret-color: #ffe9a8;
+    background: transparent; border: 0; border-bottom: 2px dashed rgba(255,255,255,.55); border-radius: 0;
+    padding: 2px 0 0; box-sizing: border-box;
   }
-  .board input:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 3px; }
-  .board input { cursor: pointer; }
-  .board input::-webkit-calendar-picker-indicator { opacity: .85; cursor: pointer; }
-  .logout { font-size: 44px; font-weight: 700; line-height: 1.05; color: #ffe9a8; margin-top: 2px; white-space: nowrap; }
-  .remain { font-size: 20px; line-height: 1.2; margin-top: 6px; }
+  .login-f::placeholder { color: rgba(255,255,255,.35); }
+  .login-f:hover { border-bottom-color: #ffe9a8; }
+  .login-f:focus { outline: none; border-bottom: 2px solid #ffe9a8; background: rgba(255,233,168,.08); }
+  .login-f.bad { border-bottom-color: #ff9e8c; color: #ff9e8c; }
+  .login-colon { font-weight: 700; line-height: 1; }
+  .login-ap {
+    margin-left: auto; font-family: 'Kalam', cursive; font-size: .5em; font-weight: 700; cursor: pointer;
+    color: #23302a; background: #ffe9a8; border: 0; padding: 4px 10px 2px; min-height: 36px;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    box-shadow: 0 2px 0 rgba(0,0,0,.3);
+  }
+  .login-ap:hover { background: #fff2c4; }
+  .login-ap:active { transform: translateY(1px); box-shadow: none; }
+  .login-ap:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 3px; }
+  .logout { font-size: 58px; font-weight: 700; line-height: 1.05; color: #ffe9a8; margin-top: 2px; white-space: nowrap; }
+  .remain { font-size: 24px; line-height: 1.2; margin-top: 6px; }
   .chalkline { display: block; width: 100%; height: 12px; margin: 6px 0 2px; }
-  .note { font-size: 20px; line-height: 1.2; min-height: 24px; color: #ffe9a8; }
+  .note { font-size: 24px; line-height: 1.2; min-height: 28px; color: #ffe9a8; }
   .note.red { color: #ff9e8c; }
   .note.doodle { text-decoration: underline wavy rgba(255,233,168,.8); text-underline-offset: 6px; }
   .login-wrap, .logout-wrap { display: flex; flex-direction: column; }
+
+  /* Small laptops: a slightly smaller board so it doesn't cover the stall sign */
+  @media (max-width: 1180px) and (min-width: 701px) {
+    .board { width: 290px; right: 16px; }
+    .frame { padding: 14px 18px 16px; border-width: 10px; }
+    .login-time { font-size: 44px; min-height: 56px; }
+    .logout { font-size: 50px; }
+    .remain, .note { font-size: 21px; }
+  }
 
   /* Phones & tablets in portrait: board docked along the bottom, scene swipeable above it */
   @media (max-width: 700px), (orientation: portrait) and (max-width: 1100px) {
@@ -69,7 +92,8 @@
     }
     .remain, .chalkline, .note, .shoplinks { grid-column: 1 / -1; }
     .logout { font-size: clamp(32px, 9vw, 46px); }
-    .board input { font-size: clamp(22px, 6vw, 28px); }
+    .login-time { font-size: clamp(28px, 8vw, 36px); }
+    .lbl { font-size: 15px; }
     .remain { font-size: 18px; }
     .note { font-size: 18px; min-height: 0; }
     .shoplinks { display: flex; gap: 8px; margin-top: 8px; }
@@ -95,7 +119,7 @@
     .rope { display: none; }
     .frame { padding: 8px 12px 10px; border-width: 7px; }
     .lbl { font-size: 12px; }
-    .board input { font-size: 20px; min-height: 40px; }
+    .login-time { font-size: 26px; }
     .logout { font-size: 30px; }
     .remain, .note { font-size: 15px; }
     .chalkline { margin: 3px 0 0; }
@@ -115,14 +139,20 @@
   <div class="rope"><span class="nail"></span></div>
   <div class="frame">
     <div class="login-wrap">
-      <label class="lbl" for="login">Login</label>
-      <input id="login" type="time" autocomplete="off">
+      <span class="lbl" id="loginLbl">Login</span>
+      <div class="login-time" role="group" aria-labelledby="loginLbl">
+        <input class="login-f" id="loginH" type="text" inputmode="numeric" maxlength="2" placeholder="--" autocomplete="off" aria-label="Login hour, 1 to 12">
+        <span class="login-colon" aria-hidden="true">:</span>
+        <input class="login-f" id="loginM" type="text" inputmode="numeric" maxlength="2" placeholder="--" autocomplete="off" aria-label="Login minute, 00 to 59">
+        <button type="button" class="login-ap" id="loginAP">AM</button>
+      </div>
+      <input id="login" type="time" hidden tabindex="-1" aria-hidden="true">
     </div>
     <div class="logout-wrap">
       <span class="lbl">Logout</span>
       <span class="logout" id="logout" aria-live="polite">--:--</span>
     </div>
-    <div class="remain" id="remain">Type your login time</div>
+    <div class="remain" id="remain">Type your login time above</div>
     <svg class="chalkline" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
       <path d="M2 6 Q25 4 50 7 T98 5" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
       <path id="bar" d="M2 6 Q25 4 50 7 T98 5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
@@ -178,14 +208,71 @@ function loadLogin() {
     }
   }
   if (loginAt) input.value = `${pad(loginAt.getHours())}:${pad(loginAt.getMinutes())}`;
+  syncLoginFields();
 }
 
-// Open the native time dropdown when the field itself is clicked, not just the clock icon.
-input.addEventListener('click', () => {
-  if (typeof input.showPicker === 'function') {
-    try { input.showPicker(); } catch (e) {}
-  }
+/* ---------- Login time: hour / minute / AM-PM fields ----------
+   Type the hour (1–12) and minute (00–59); tap AM/PM to flip it (or press
+   A / P). As soon as the time is valid it's written into the hidden
+   <input type="time"> and 'input' fires, so storage + tick() run unchanged. */
+const fH = $('loginH'), fM = $('loginM'), fAP = $('loginAP');
+let isPM = new Date().getHours() >= 12;
+
+function paintAP() {
+  fAP.textContent = isPM ? 'PM' : 'AM';
+  fAP.setAttribute('aria-label', `${isPM ? 'PM' : 'AM'} — switch to ${isPM ? 'AM' : 'PM'}`);
+}
+function syncLoginFields() {
+  if (input.value) {
+    const [H, M] = input.value.split(':').map(Number);
+    fH.value = H % 12 || 12; fM.value = pad(M); isPM = H >= 12;
+  } else { fH.value = ''; fM.value = ''; }
+  fH.classList.remove('bad'); fM.classList.remove('bad');
+  paintAP();
+}
+function commitLogin() {
+  const hs = fH.value, ms = fM.value, h = +hs, m = +ms;
+  const hOk = hs !== '' && h >= 1 && h <= 12, mOk = ms !== '' && m >= 0 && m <= 59;
+  // wait for the second minute digit ("3" → "30"); blur pads a lone digit first
+  const mDone = mOk && (ms.length === 2 || document.activeElement !== fM);
+  fH.classList.toggle('bad', hs !== '' && !hOk);
+  fM.classList.toggle('bad', ms !== '' && !mOk);
+  let v = null;
+  if (hOk && mDone) v = `${pad((h % 12) + (isPM ? 12 : 0))}:${pad(m)}`;
+  else if (hs === '' && ms === '') v = '';
+  if (v === null || v === input.value) return;
+  input.value = v;
+  input.dispatchEvent(new Event('input'));
+}
+
+fH.addEventListener('input', () => {
+  fH.value = fH.value.replace(/\D/g, '').slice(0, 2);
+  // "2"–"9" can only be a one-digit hour, and two digits means the hour is done
+  if ((fH.value.length === 1 && +fH.value > 1) || fH.value.length === 2) { fM.focus(); fM.select(); }
+  if (fH.value && !fM.value) fM.value = '';
+  commitLogin();
 });
+fM.addEventListener('input', () => {
+  fM.value = fM.value.replace(/\D/g, '').slice(0, 2);
+  commitLogin();
+});
+fM.addEventListener('blur', () => { if (fM.value.length === 1) { fM.value = pad(+fM.value); commitLogin(); } });
+fM.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && fM.value === '') { e.preventDefault(); fH.focus(); } });
+[fH, fM].forEach((f) => {
+  f.addEventListener('focus', () => f.select());
+  f.addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase();
+    if (k === 'a' || k === 'p') { e.preventDefault(); isPM = k === 'p'; paintAP(); commitLogin(); return; }
+    const step = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    if (f === fH) fH.value = (((+fH.value || (step > 0 ? 12 : 1)) - 1 + step + 12) % 12) + 1;
+    else { fM.value = pad(((+fM.value || 0) + step + 60) % 60); }
+    commitLogin();
+  });
+});
+fAP.addEventListener('click', () => { isPM = !isPM; paintAP(); commitLogin(); });
+paintAP();
 
 input.addEventListener('input', () => {
   const v = input.value;
@@ -210,7 +297,7 @@ function tick() {
   if (!loginAt) {
     p = 'idle';
     outLogout.textContent = '--:--';
-    outRemain.textContent = 'Type your login time';
+    outRemain.textContent = 'Type your login time above';
     outNote.textContent = '';
   } else {
     const logoutAt = new Date(loginAt.getTime() + SHIFT_MINUTES * 60000);
