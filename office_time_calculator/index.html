@@ -113,6 +113,73 @@
   .chai-app.pt { background: #00baf2; color: #002e6e; }
   .chai-other { display: inline-block; margin-top: 8px; font-size: 14px; color: #dfe8e1; }
   .chai-app:focus-visible, .chai-other:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 2px; }
+  /* ---------- Message from Ali (opens from the stall) ---------- */
+  .msg-dlg { border: 0; padding: 0; background: none; color: #ece7df; max-width: 100vw; max-height: 100dvh; width: 100vw; height: 100dvh; overflow: hidden auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .msg-dlg::backdrop { background: rgba(8,10,14,.68); }
+  .vc-scene { width: min(660px, calc(100vw - 24px)); min-height: 100%; box-sizing: border-box; margin: 0 auto; padding: 24px 0 14px; display: flex; flex-direction: column; justify-content: center; gap: 16px; perspective: 1400px; pointer-events: none; }
+  .vc-face, .vc-bar button { pointer-events: auto; }
+  .vc-in, .vc-tilt, .vc { transform-style: preserve-3d; }
+  .vc-in { animation: vcIn .8s cubic-bezier(.2,.85,.25,1) both; }
+  @keyframes vcIn { from { transform: translateY(-90px) scale(.12) rotateY(-300deg) rotateZ(-14deg); } }
+  .vc-tilt { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out; }
+  .vc { display: grid; transition: transform .75s cubic-bezier(.3,1.25,.5,1); }
+  .vc.flip { transform: rotateY(180deg); }
+  .vc-face {
+    grid-area: 1 / 1; min-width: 0; position: relative; box-sizing: border-box; padding: 18px 24px 18px; border-radius: 22px;
+    background: linear-gradient(150deg, #1c2430, #1b1716 45%, #211d1c); border: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 30px 60px rgba(0,0,0,.55); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  }
+  /* light that follows the pointer across the glossy card */
+  .vc-face::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(420px circle at var(--gx, 80%) var(--gy, 0%), rgba(255,255,255,.17), transparent 65%); }
+  .vc-back { transform: rotateY(180deg); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .vc-dots { display: flex; gap: 8px; margin-bottom: 14px; }
+  .vc-dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; } .vc-dots i:nth-child(2) { background: #febc2e; } .vc-dots i:nth-child(3) { background: #28c840; }
+  .vc-back .vc-dots { position: absolute; left: 24px; top: 18px; }
+  .vc-top { display: flex; gap: 22px; }
+  .vc-photo { flex: none; width: 138px; height: 184px; border-radius: 12px; background-size: 235%; background-position: 58% 13%; box-shadow: 0 0 0 3px #f4c430, 0 10px 20px rgba(0,0,0,.45); }
+  .vc-who { min-width: 0; }
+  .vc p { margin: 0; font-size: 14px; line-height: 1.5; }
+  .vc h2 { margin: 2px 0 0; font-size: 30px; line-height: 1.15; color: #fff; }
+  .vc .vc-role { font-size: 16px; color: #ffe07a; margin-bottom: 12px; }
+  .vc .vc-want { font-size: 15px; font-weight: 700; color: #ffe07a; margin: 3px 0; }
+  .vc-cmd { color: #7ee05a; font-size: 14px; white-space: nowrap; overflow: hidden; width: calc(var(--n) * 1ch); animation: vcType .3s steps(12) var(--d) both; }
+  @keyframes vcType { from { width: 0; } }
+  .vc-out { animation: vcShow .35s ease-out var(--d) both; }
+  @keyframes vcShow { from { opacity: 0; transform: translateY(6px); } }
+  .vc-contact { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 16px 0 12px; padding: 8px 0; border: solid rgba(255,255,255,.14); border-width: 1px 0; }
+  .vc-contact span { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+  .vc-contact a { color: #fff; font-size: 15px; text-underline-offset: 4px; }
+  .vc-contact button, .vc-bar button { font: 700 12px ui-monospace, Menlo, Consolas, monospace; cursor: pointer; color: #7ee05a; background: rgba(126,224,90,.1); border: 1px solid rgba(126,224,90,.45); border-radius: 7px; min-height: 32px; padding: 0 10px; }
+  .vc-contact button:hover { background: rgba(126,224,90,.25); }
+  .vc-open { font-size: 14px; color: #7ee05a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vc-open span { color: #ffe07a; }
+  .vc-open b { display: inline-block; width: 8px; height: 15px; margin-left: 3px; vertical-align: -2px; background: #ece7df; animation: vcBlink 1s steps(1) infinite; }
+  @keyframes vcBlink { 50% { opacity: 0; } }
+  .vc-dock { display: grid; grid-template-columns: repeat(9, 1fr); margin-top: 16px; }
+  .vc-dock a { display: flex; flex-direction: column; align-items: center; gap: 7px; color: #d5cfc6; font-size: 11px; text-decoration: none; outline: none; }
+  .vc-dock a:hover, .vc-dock a:focus-visible { color: #fff; }
+  .vc-ico { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 5px 10px rgba(0,0,0,.4); transform-origin: 50% 100%; transform: scale(var(--s, 1)); transition: transform .12s ease-out; }
+  .vc-ico svg { width: 24px; height: 24px; }
+  .vc-dock a:active .vc-ico { transform: scale(.88); }
+  .vc-dock a:focus-visible .vc-ico { box-shadow: 0 0 0 3px #ffe07a; }
+  .vc-brand { font: 800 38px/1 'Trebuchet MS', sans-serif; letter-spacing: 3px; color: #f2ee4e; }
+  .vc-qr { width: 168px; height: 168px; margin: 20px 0 10px; border-radius: 10px; }
+  .vc .vc-scan { color: #7ee05a; } .vc .vc-work { color: #ffe07a; max-width: 400px; margin-top: 10px; }
+  .vc-bar { display: flex; justify-content: center; gap: 10px; }
+  .vc-bar button { font-size: 14px; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #fff; background: #26303c; border-color: rgba(255,255,255,.3); box-shadow: 0 6px 14px rgba(0,0,0,.4); }
+  .vc-bar button:hover { background: #35424f; }
+  #vcFlip { background: #f4c430; color: #2b1a10; } #vcFlip:hover { background: #ffd95a; }
+  .vc-contact :focus-visible, .vc-bar :focus-visible { outline: 2px solid #ffe07a; outline-offset: 3px; }
+  @media (max-width: 600px) {
+    .vc-face { padding: 14px 16px 16px; }
+    .vc-top { gap: 14px; } .vc-photo { width: 92px; height: 123px; }
+    .vc h2 { font-size: 23px; } .vc .vc-role { font-size: 13px; margin-bottom: 8px; } .vc-cmd { font-size: 12px; }
+    .vc .vc-want { font-size: 14px; } .vc p { font-size: 13px; }
+    .vc-contact { margin: 12px 0 10px; } .vc-contact span { width: 100%; justify-content: space-between; min-height: 40px; }
+    .vc-dock { grid-template-columns: repeat(5, 1fr); row-gap: 12px; margin-top: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .msg-dlg * { animation: none !important; transition: none !important; } }
+  .msg-open:focus { position: fixed; left: 12px; top: 12px; width: auto; height: auto; clip: auto; z-index: 5; padding: 8px 12px; font: 16px sans-serif; }
   .logout { font-size: 58px; font-weight: 700; line-height: 1.05; color: #ffe9a8; margin-top: 2px; white-space: nowrap; }
   .remain { font-size: 24px; line-height: 1.2; margin-top: 6px; }
   .chalkline { display: block; width: 100%; height: 12px; margin: 6px 0 2px; }
@@ -185,6 +252,8 @@
   <a href="https://echobash.com" target="_blank" rel="noopener">Portfolio — echobash.com</a>
 </nav>
 
+<button type="button" class="sr-only msg-open" id="msgOpen" aria-haspopup="dialog">Read a message from Ali</button>
+
 <div class="hint" id="hint" aria-hidden="true">← swipe to explore →</div>
 <aside class="board" id="board" aria-label="Office time calculator">
   <div class="rope"><span class="nail"></span></div>
@@ -235,6 +304,54 @@
       </div>
       <a class="chai-other" data-app="other" href="#">Other UPI app</a>
     </div>
+  </div>
+</dialog>
+
+<dialog class="msg-dlg" id="msgDlg" aria-label="Ali Anwar's visiting card">
+  <div class="vc-scene">
+    <div class="vc-in"><div class="vc-tilt" id="vcTilt"><div class="vc" id="vc">
+      <section class="vc-face vc-front" id="vcFront">
+        <div class="vc-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="vc-top">
+          <div class="vc-photo" id="vcPhoto" role="img" aria-label="Photo of Ali Anwar"></div>
+          <div class="vc-who">
+            <div class="vc-cmd" style="--n:8;--d:.7s">$ whoami</div>
+            <div class="vc-out" style="--d:1s"><h2>Ali Anwar</h2><p class="vc-role">Senior Platform Engineer</p></div>
+            <div class="vc-cmd" style="--n:21;--d:1.1s">$ cat looking_for.txt</div>
+            <div class="vc-out" style="--d:1.5s">
+              <p class="vc-want">Senior Platform, Senior Backend or AI Engineer roles</p>
+              <p>8+ years across logistics, fintech, edtech and D2C. Hiring, or can you refer me? Let's talk.</p>
+            </div>
+          </div>
+        </div>
+        <div class="vc-contact vc-out" style="--d:1.7s">
+          <span><a href="mailto:anwarali377@gmail.com?subject=Opportunity%20for%20Ali">anwarali377@gmail.com</a><button type="button" data-copy="anwarali377@gmail.com" aria-label="Copy email">Copy</button></span>
+          <span><a href="tel:+917018002648">+91 70180 02648</a><button type="button" data-copy="+917018002648" aria-label="Copy phone number">Copy</button></span>
+        </div>
+        <div class="vc-out" style="--d:1.9s">
+          <div class="vc-open" aria-hidden="true">$ open <span id="vcUrl"></span><b></b></div>
+          <nav class="vc-dock" id="vcDock" aria-label="Ali's profiles">
+            <a href="https://github.com/echobash" target="_blank" rel="noopener" data-url="github.com/echobash"><span class="vc-ico" style="background:#2b3138;color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>GitHub</a>
+            <a href="https://www.linkedin.com/in/echobash" target="_blank" rel="noopener" data-url="linkedin.com/in/echobash"><span class="vc-ico" style="background:#0a66c2;color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>LinkedIn</a>
+            <a href="https://leetcode.com/u/echobash" target="_blank" rel="noopener" data-url="leetcode.com/u/echobash"><span class="vc-ico" style="background:#2a2a2a;color:#ffa116"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg></span>LeetCode</a>
+            <a href="https://www.youtube.com/@echobash" target="_blank" rel="noopener" data-url="youtube.com/@echobash"><span class="vc-ico" style="background:#f00;color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>YouTube</a>
+            <a href="https://www.instagram.com/echobashtech" target="_blank" rel="noopener" data-url="instagram.com/echobashtech"><span class="vc-ico" style="background:linear-gradient(45deg,#f9ce34,#ee2a7b 50%,#6228d7);color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>Instagram</a>
+            <a href="https://echobash.com" target="_blank" rel="noopener" data-url="echobash.com"><span class="vc-ico" style="background:#f4c430;color:#3a2415"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15 15 0 0 0-1.4-3.5A8 8 0 0 1 18.900 8zM12 4c.8 1.200 1.500 2.500 1.900 4h-3.800c.4-1.500 1.100-2.800 1.900-4zM4.300 14a8 8 0 0 1 0-4h3.400a16 16 0 0 0 0 4zm.8 2H8c.3 1.300.8 2.400 1.400 3.500A8 8 0 0 1 5.100 16zM8 8H5.100a8 8 0 0 1 4.300-3.500C8.800 5.600 8.300 6.700 8 8zm4 12c-.8-1.200-1.500-2.500-1.900-4h3.800c-.4 1.500-1.100 2.800-1.900 4zm2.300-6H9.700a14 14 0 0 1 0-4h4.600a14 14 0 0 1 0 4zm.3 5.500c.6-1.100 1.100-2.200 1.400-3.500h2.900a8 8 0 0 1-4.300 3.500zm1.700-5.500a16 16 0 0 0 0-4h3.400a8 8 0 0 1 0 4z"/></svg></span>Portfolio</a>
+            <a href="https://devdunia.com" target="_blank" rel="noopener" data-url="devdunia.com"><span class="vc-ico" style="background:#12a383;color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.700 16.600 4.100 12l4.600-4.600L7.300 6l-6 6 6 6zm6.600 0 4.600-4.600-4.600-4.600L16.700 6l6 6-6 6zM13.200 4l1.900.5L10.800 20l-1.900-.5z"/></svg></span>DevDunia</a>
+            <a href="https://x.com/alianwar_rocker" target="_blank" rel="noopener" data-url="x.com/alianwar_rocker"><span class="vc-ico" style="background:#000;color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span>X</a>
+            <a href="https://www.quora.com/profile/echobash" target="_blank" rel="noopener" data-url="quora.com/profile/echobash"><span class="vc-ico" style="background:#b92b27;color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.3799.9483A11.9628 11.9628 0 0 1 21.248 19.5397l2.4096 2.4225c.7322.7362.21 1.9905-.8272 1.9905l-10.7105.01a12.52 12.52 0 0 1-.304 0h-.02A11.9628 11.9628 0 0 1 7.3818.9503Zm7.3217 4.428a7.1717 7.1717 0 1 0-5.4873 13.2512 7.1717 7.1717 0 0 0 5.4883-13.2511Z"/></svg></span>Quora</a>
+          </nav>
+        </div>
+      </section>
+      <section class="vc-face vc-back" id="vcBack" inert>
+        <div class="vc-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="vc-brand">ECHOBASH</div>
+        <svg class="vc-qr" id="vcQr" shape-rendering="crispEdges" role="img" aria-label="QR code with Ali's contact details"><rect width="100%" height="100%" fill="#fff"/><path fill="#14110f"/></svg>
+        <p class="vc-scan">Scan to save my contact</p>
+        <p class="vc-work">Working across Backend Engineering, DevOps, Distributed Systems &amp; Cybersecurity.</p>
+      </section>
+    </div></div></div>
+    <div class="vc-bar"><button type="button" id="vcFlip">Flip card</button><button type="button" id="msgClose">Close</button></div>
   </div>
 </dialog>
 
@@ -360,6 +477,7 @@ fAP.addEventListener('click', () => { isPM = !isPM; paintAP(); commitLogin(); })
 paintAP();
 
 /* ---------- Buy me a chai (UPI QR) ---------- */
+let makeQr;
 {
   const dlg = $('chaiDlg'), btn = $('chaiBtn'), copy = $('chaiCopy'), upi = $('chaiUpi');
 
@@ -443,6 +561,8 @@ paintAP();
     return { d, size: n + 8 };
   };
 
+  makeQr = qrPath;
+
   // A fresh chai price every time: random whole rupees, 20–30 inclusive, pre-filled in the UPI link.
   const UPI_ID = '7018002648@ybl';
   const IS_ANDROID = /Android/i.test(navigator.userAgent);
@@ -488,6 +608,70 @@ paintAP();
     copy.textContent = 'Copied!';
     setTimeout(() => { copy.textContent = 'Copy'; }, 1500);
   });
+}
+
+/* ---------- Message from Ali: the chaiwala calls out until it's been read today ---------- */
+const MSG_KEY = 'chalo-msg-read';
+let msgRead = sGet(MSG_KEY) === new Date().toDateString();
+function flipCard(back = !$('vc').classList.contains('flip')) {
+  $('vc').classList.toggle('flip', back);
+  $('vcFront').inert = back; $('vcBack').inert = !back;
+}
+function openMsg() {
+  $('vcPhoto').style.backgroundImage = `url(${YOU_IMG.src})`;
+  const dlg = $('msgDlg');
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  flipCard(false);
+  msgRead = true; sSet(MSG_KEY, new Date().toDateString());
+  if (reduced.matches) render(0);
+}
+{
+  const dlg = $('msgDlg');
+  $('msgOpen').addEventListener('click', openMsg);
+  $('msgClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  $('vcFlip').addEventListener('click', () => flipCard());
+
+  // contact QR on the back
+  try {
+    const { d, size } = makeQr('MECARD:N:Ali Anwar;TEL:+917018002648;EMAIL:anwarali377@gmail.com;URL:echobash.com;;');
+    $('vcQr').setAttribute('viewBox', `0 0 ${size} ${size}`); $('vcQr').querySelector('path').setAttribute('d', d);
+  } catch (e) { $('vcQr').remove(); dlg.querySelector('.vc-scan').remove(); }
+
+  // the card leans towards the mouse, and its shine follows
+  const tilt = $('vcTilt'), dock = $('vcDock'), icons = [...dock.children], url = $('vcUrl');
+  const lean = (rx, ry) => { tilt.style.setProperty('--rx', rx + 'deg'); tilt.style.setProperty('--ry', ry + 'deg'); };
+  dlg.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || reduced.matches) return;
+    const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
+    lean(ny * -12, nx * 16);
+    tilt.style.setProperty('--gx', (nx + .5) * 100 + '%'); tilt.style.setProperty('--gy', (ny + .5) * 100 + '%');
+    // icons swell near the pointer, like a dock
+    const r = dock.getBoundingClientRect(), near = e.clientY > r.top - 10 && e.clientY < r.bottom + 10;
+    icons.forEach((a, i) => {
+      const dx = Math.abs(e.clientX - (r.left + (i % 9 + .5) * r.width / 9));
+      a.style.setProperty('--s', near && r.width > 450 ? 1 + .42 * Math.max(0, 1 - dx / 120) : 1);
+    });
+  });
+  dlg.addEventListener('pointerleave', () => lean(0, 0));
+
+  // the prompt types out whichever link you point at
+  const idle = matchMedia('(hover: hover)').matches ? 'hover_an_icon' : 'tap_an_icon';
+  let typing = 0;
+  const type = (txt) => {
+    clearInterval(typing);
+    if (reduced.matches) { url.textContent = txt; return; }
+    let i = 0; url.textContent = '';
+    typing = setInterval(() => { url.textContent = txt.slice(0, ++i); if (i >= txt.length) clearInterval(typing); }, 14);
+  };
+  url.textContent = idle;
+  icons.forEach((a) => { a.addEventListener('pointerenter', () => type(a.dataset.url)); a.addEventListener('focus', () => type(a.dataset.url)); });
+  dock.addEventListener('pointerleave', () => type(idle));
+  dlg.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied!'; }
+    catch (e) { getSelection().selectAllChildren(b.previousElementSibling); b.textContent = 'Selected'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 1500);
+  }));
 }
 
 input.addEventListener('input', () => {
@@ -1398,6 +1582,49 @@ function drawChaiwala(g, t, mode) {
   else if (mode === 'cheers') { drawItem(g, 'glass', hR.x, hR.y - 6); }
   else { drawItem(g, 'tumbler', hL.x, hL.y - 6); drawItem(g, 'tumbler', hR.x, hR.y - 6); }
 }
+/* Message for the visitor: a letter jar on the shelf + the chaiwala's speech bubble.
+   When the shutter is down, a note is pinned on it instead. */
+const MSG_JAR = { x: 924, y: 282, w: 42, h: 56 }, MSG_BUB = { x: 628, y: 268, w: 212, h: 62 }, MSG_NOTE = { x: 770, y: 370, w: 210, h: 86 };
+function drawEnvelope(g, x, y, w, h) {
+  g.fillStyle = '#fffaf0'; g.fillRect(x, y, w, h);
+  g.strokeStyle = '#b3261e'; g.lineWidth = 1.6; g.strokeRect(x, y, w, h);
+  g.beginPath(); g.moveTo(x, y); g.lineTo(x + w / 2, y + h * .6); g.lineTo(x + w, y); g.stroke();
+}
+function drawMsgJar(g, t) {
+  const { x, y, w, h } = MSG_JAR;
+  glow(g, x + w / 2, y + h / 2, 46, [255, 225, 130], msgRead ? .25 : .5 + Math.sin(t * 3) * .2);
+  g.fillStyle = '#4f8a8c'; rr(g, x, y, w, h, 6); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 1.5; g.stroke();
+  g.fillStyle = '#f4c430'; g.fillRect(x + 2, y - 8, w - 4, 9);
+  drawEnvelope(g, x + 6, y + 18 + (msgRead ? 0 : Math.sin(t * 3) * 3), w - 12, 21);
+  if (!msgRead) { g.fillStyle = '#e53935'; g.beginPath(); g.arc(x + w, y, 8, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = "700 12px 'Trebuchet MS', sans-serif"; g.textAlign = 'center'; g.fillText('1', x + w, y + 4); g.textAlign = 'start'; }
+}
+function drawMsgBubble(g) {
+  if (msgRead) return;
+  const { x, y, w, h } = MSG_BUB;
+  g.fillStyle = '#fffaf0'; g.strokeStyle = '#4a2a16'; g.lineWidth = 2.5; g.lineJoin = 'round';
+  rr(g, x, y, w, h, 14); g.stroke(); g.fill();
+  g.beginPath(); g.moveTo(x + w - 34, y + h - 1.5); g.lineTo(852, 384); g.lineTo(x + w - 14, y + h - 1.5); g.stroke(); g.fill();
+  g.textAlign = 'center'; g.fillStyle = '#3a2415';
+  g.font = "700 17px Kalam, 'Trebuchet MS', sans-serif"; g.fillText("Hey, there's a message", x + w / 2, y + 26);
+  g.fillStyle = '#b3261e'; g.fillText('for you. Click here!', x + w / 2, y + 49);
+  g.textAlign = 'start';
+}
+function drawMsgNote(g) {
+  const { x, y, w, h } = MSG_NOTE;
+  g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x + 4, y + 5, w, h);
+  g.fillStyle = '#fff3c4'; g.fillRect(x, y, w, h);
+  g.fillStyle = '#e53935'; g.beginPath(); g.arc(x + w / 2, y + 6, 5, 0, 7); g.fill();
+  g.textAlign = 'center'; g.fillStyle = '#3a2415';
+  g.font = "700 18px Kalam, 'Trebuchet MS', sans-serif"; g.fillText("There's a message", x + w / 2, y + 38);
+  g.fillStyle = '#b3261e'; g.fillText('for you. Click here!', x + w / 2, y + 64);
+  g.textAlign = 'start';
+}
+function msgAt(cx, cy) {
+  const wx = (cx - OX - px * PAR.mid) / S, wy = (cy - OY) / S;
+  const hit = (r) => wx >= r.x - 8 && wx <= r.x + r.w + 8 && wy >= r.y - 12 && wy <= r.y + r.h + 8;
+  return cur.shutter > .6 ? hit(MSG_NOTE) : hit(MSG_JAR) || (!msgRead && hit(MSG_BUB));
+}
 function glowSmall(g, x, y, t) { g.fillStyle = '#ffb347'; g.beginPath(); g.ellipse(x, y - 4, 3, 6 + Math.sin(t * 20), 0, 0, 7); g.fill(); }
 
 /* =========================================================
@@ -1526,6 +1753,7 @@ function render(dt) {
   ctx.fillStyle = '#2e3236'; ctx.beginPath(); ctx.ellipse(875, 282, 9, 5, 0, 0, 7); ctx.fill();
   // stall bulb
   ctx.fillStyle = P.bulb > .3 ? '#fff3c4' : '#ddd8c8'; ctx.beginPath(); ctx.arc(970, 302, 7, 0, 7); ctx.fill();
+  drawMsgJar(ctx, t);
   drawChaiwala(ctx, t, mode);
   blit(caches.stallFront, 'mid');
   world('mid');
@@ -1557,6 +1785,8 @@ function render(dt) {
   ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 1; for (let k2 = -6; k2 <= 6; k2 += 4) { ctx.beginPath(); ctx.moveTo(k2, 32); ctx.lineTo(k2, 48); ctx.stroke(); }
   ctx.restore();
 
+  drawMsgBubble(ctx);
+
   // mid people (standing at counter + rider)
   const rs = riderState(t);
   const rider = RIDER;
@@ -1576,6 +1806,7 @@ function render(dt) {
     ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 2;
     for (let y = 270; y < 262 + sh; y += 9) { ctx.beginPath(); ctx.moveTo(614, y); ctx.lineTo(1136, y); ctx.stroke(); }
     ctx.fillStyle = '#5d6369'; ctx.fillRect(614, 258 + sh, 522, 8);
+    if (P.shutter > .6) drawMsgNote(ctx);
   }
 
   /* near layer: benches, seated people, dog */
@@ -1654,8 +1885,8 @@ function linkAt(cx, cy) {
   }
   return null;
 }
-window.addEventListener('pointermove', (e) => { pxT = (e.clientX / W - .5) * -2; cv.style.cursor = linkAt(e.clientX, e.clientY) ? 'pointer' : ''; });
-cv.addEventListener('click', (e) => { if (dragMoved > 8) return; const l = linkAt(e.clientX, e.clientY); if (l) window.open(l.url, '_blank', 'noopener'); });
+window.addEventListener('pointermove', (e) => { pxT = (e.clientX / W - .5) * -2; cv.style.cursor = msgAt(e.clientX, e.clientY) || linkAt(e.clientX, e.clientY) ? 'pointer' : ''; });
+cv.addEventListener('click', (e) => { if (dragMoved > 8) return; if (msgAt(e.clientX, e.clientY)) { openMsg(); return; } const l = linkAt(e.clientX, e.clientY); if (l) window.open(l.url, '_blank', 'noopener'); });
 window.addEventListener('resize', () => { clearTimeout(resize._t); resize._t = setTimeout(resize, 120); });
 reduced.addEventListener?.('change', () => { if (reduced.matches) { cancelAnimationFrame(raf); raf = 0; T = 3.3; cur = clone(target); render(0); } else start(); });
 
