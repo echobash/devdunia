@@ -184,6 +184,11 @@
   .la-mail { background: #3a2415; color: #fff; }
   .la-li { background: #0a66c2; color: #fff; }
   .la-yt { background: #ff0033; color: #fff; }
+  .la-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .la-peek { cursor: pointer; border: 1px solid #0a66c2; background: #fff; color: #0a66c2; }
+  .la-peek[aria-expanded="true"] { background: #e8f1fb; }
+  .la-post { margin-top: 8px; height: min(520px, 60dvh); border-radius: 8px; overflow: hidden; background: #fff; border: 1px solid rgba(58,36,21,.18); }
+  .la-post iframe { display: block; width: 100%; height: 100%; border: 0; }
   .la-video {
     display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 6px; border-radius: 10px; text-decoration: none;
     color: #3a2415; background: #fff; border: 1px solid rgba(58,36,21,.18); box-shadow: 0 2px 0 rgba(0,0,0,.12);
@@ -438,7 +443,11 @@
       </li>
       <li>
         <b>Comment &ldquo;CFBR&rdquo;</b> on my LinkedIn post, and ask your friends to do the same. Every comment pushes it to more recruiters.
-        <a class="la-btn la-li" href="https://lnkd.in/p/gwcHt8DA" target="_blank" rel="noopener">Open my post</a>
+        <span class="la-row">
+          <a class="la-btn la-li" href="https://lnkd.in/p/gwcHt8DA" target="_blank" rel="noopener">Open my post</a>
+          <button type="button" class="la-btn la-peek" id="postPeek" aria-expanded="false" aria-controls="postFrame">Preview the post &#9662;</button>
+        </span>
+        <div class="la-post" id="postFrame" hidden></div>
       </li>
       <li>
         <b>Subscribe to my tech YouTube channel.</b> I'll keep making more videos.
@@ -774,6 +783,20 @@ function openMsg() {
   $('letterClose').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   $('letterCard').addEventListener('click', () => { dlg.close(); openCard(); });
+  // LinkedIn post preview: the embed (and LinkedIn's scripts) only load when someone asks for it
+  $('postPeek').addEventListener('click', () => {
+    const btn = $('postPeek'), box = $('postFrame'), open = btn.getAttribute('aria-expanded') !== 'true';
+    if (open && !box.firstChild) {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.linkedin.com/embed/feed/update/urn:li:share:7542697825734729728';
+      f.title = "Ali's LinkedIn post"; f.allowFullscreen = true;
+      box.append(f);
+    }
+    box.hidden = !open;
+    btn.setAttribute('aria-expanded', open);
+    btn.innerHTML = open ? 'Hide preview &#9652;' : 'Preview the post &#9662;';
+    if (open) box.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' });
+  });
 }
 
 /* ---------- Profile dock: same icons as the visiting card, always on screen ---------- */
