@@ -16,6 +16,32 @@
   .hint { display: none; }
   .shoplinks { display: none; }
 
+  /* ---------- Profile dock: always on screen (desktop: bottom centre; phones: inside the board) ---------- */
+  .site-dock {
+    position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2;
+    display: flex; align-items: flex-end; gap: 12px; padding: 9px 14px 8px;
+    background: rgba(30,26,24,.62); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4);
+    border: 1px solid rgba(255,255,255,.2); border-radius: 20px; box-shadow: 0 12px 30px rgba(0,0,0,.4);
+  }
+  .site-dock a { position: relative; display: block; text-decoration: none; outline: none; }
+  .site-dock .vc-ico { transition: transform .12s ease-out, margin .12s ease-out; margin: 0 calc((var(--s, 1) - 1) * 16px); }
+  .site-dock a:active .vc-ico { transform: scale(.88); }
+  .site-dock a:focus-visible .vc-ico { box-shadow: 0 0 0 3px #ffe07a; }
+  /* name tooltip above the icon, like a Mac dock */
+  .dk-lbl {
+    position: absolute; left: 50%; bottom: calc(100% + 10px + (var(--s, 1) - 1) * 44px); transform: translateX(-50%);
+    padding: 3px 9px; border-radius: 7px; white-space: nowrap; pointer-events: none;
+    font: 600 12px -apple-system, 'Segoe UI', sans-serif; color: #fff; background: rgba(30,26,24,.9); border: 1px solid rgba(255,255,255,.2);
+    opacity: 0; transition: opacity .12s;
+  }
+  .site-dock a:hover .dk-lbl, .site-dock a:focus-visible .dk-lbl { opacity: 1; }
+  @media (orientation: landscape) and (max-height: 520px) {
+    .site-dock { gap: 8px; padding: 6px 10px 5px; bottom: 6px; left: calc(50% - 100px); }
+    .site-dock .vc-ico { width: 34px; height: 34px; border-radius: 9px; }
+    .site-dock .vc-ico svg { width: 19px; height: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .site-dock .vc-ico { transition: none; } }
+
   /* ---------- Chalkboard (the whole calculator) ---------- */
   .board {
     position: fixed; top: 18px; right: 26px; width: 340px; z-index: 2;
@@ -77,6 +103,26 @@
   }
   .chai-btn:hover { background: rgba(255,233,168,.1); border-style: solid; }
   .chai-btn:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 3px; }
+  /* ---------- YouTube + open-to-work links (always on the board) ---------- */
+  .promo { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+  .promo a {
+    display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 5px 10px 3px; box-sizing: border-box;
+    text-decoration: none; border-radius: 8px; line-height: 1.05; box-shadow: 0 3px 0 rgba(0,0,0,.35);
+    font-family: 'Kalam', cursive; font-size: 17px; font-weight: 700;
+  }
+  .promo a:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.35); }
+  .promo a:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 3px; }
+  .promo small { display: block; font-family: 'Trebuchet MS', sans-serif; font-size: 10.5px; font-weight: 600; opacity: .9; margin-top: 1px; }
+  .pr-yt { background: #ff0033; color: #fff; }
+  .pr-yt:hover { background: #e6002e; }
+  .pr-yt svg { flex: none; width: 26px; height: 18px; animation: ytNudge 2.4s ease-in-out infinite; }
+  @keyframes ytNudge { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.18); } 90% { transform: scale(.95); } }
+  .pr-li { background: #0a66c2; color: #fff; }
+  .pr-li:hover { background: #0958a8; }
+  .pr-dot { position: relative; flex: none; width: 11px; height: 11px; border-radius: 50%; background: #57e07a; box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
+  .pr-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #57e07a; animation: liPing 1.6s ease-out infinite; }
+  @keyframes liPing { from { transform: scale(1); opacity: .8; } to { transform: scale(2.8); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pr-yt svg, .pr-dot::after { animation: none; } }
   .chai-dlg {
     padding: 0; border: 10px solid #7a4a25; border-radius: 8px; color: #f4f1e8; font-family: 'Kalam', cursive;
     background: #23302a radial-gradient(ellipse at 30% 15%, rgba(255,255,255,.08), transparent 60%);
@@ -113,7 +159,52 @@
   .chai-app.pt { background: #00baf2; color: #002e6e; }
   .chai-other { display: inline-block; margin-top: 8px; font-size: 14px; color: #dfe8e1; }
   .chai-app:focus-visible, .chai-other:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 2px; }
-  /* ---------- Message from Ali (opens from the stall) ---------- */
+  /* ---------- Letter from Ali (opens from the stall) ---------- */
+  .letter-dlg { padding: 0; border: 0; background: none; width: min(460px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; }
+  .letter-dlg::backdrop { background: rgba(10,14,12,.6); }
+  .letter {
+    position: relative; box-sizing: border-box; padding: 22px 24px 18px; color: #3a2415; font-family: 'Kalam', cursive;
+    background: #fffaf0;
+    border-radius: 6px; box-shadow: 0 24px 50px rgba(0,0,0,.5); border-left: 4px double rgba(214,72,60,.45);
+    animation: letterIn .45s cubic-bezier(.2,.9,.3,1.2) both;
+  }
+  @keyframes letterIn { from { transform: translateY(40px) rotate(-4deg) scale(.9); opacity: 0; } }
+  .letter h2 { margin: 0 34px 8px 0; font-size: 25px; line-height: 1.15; color: #b3261e; }
+  .letter p { margin: 0 0 10px; font-size: 17px; line-height: 1.4; }
+  .letter mark { background: linear-gradient(transparent 55%, #ffe07a 55%); color: inherit; }
+  .letter-x { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; font-size: 28px; line-height: 1; color: #3a2415; background: none; border: 0; cursor: pointer; }
+  .letter-asks { margin: 0 0 10px; padding: 0 0 0 22px; font-size: 16px; line-height: 1.35; }
+  .letter-asks li { margin-bottom: 10px; }
+  .letter-asks li::marker { font-weight: 700; color: #b3261e; }
+  .la-btn {
+    display: flex; width: fit-content; align-items: center; min-height: 34px; margin: 6px 0 0; padding: 3px 12px 1px; border-radius: 999px;
+    font: 700 14px 'Trebuchet MS', sans-serif; text-decoration: none; box-shadow: 0 2px 0 rgba(0,0,0,.25);
+  }
+  .la-btn:active { transform: translateY(1px); box-shadow: none; }
+  .la-mail { background: #3a2415; color: #fff; }
+  .la-li { background: #0a66c2; color: #fff; }
+  .la-yt { background: #ff0033; color: #fff; }
+  .la-video {
+    display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 6px; border-radius: 10px; text-decoration: none;
+    color: #3a2415; background: #fff; border: 1px solid rgba(58,36,21,.18); box-shadow: 0 2px 0 rgba(0,0,0,.12);
+  }
+  .la-video:hover { border-color: #ff0033; }
+  .lv-thumb { position: relative; flex: none; width: 120px; height: 68px; border-radius: 6px; overflow: hidden; background: #222; }
+  .lv-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .lv-play { position: absolute; left: 50%; top: 50%; width: 34px; height: 24px; margin: -12px 0 0 -17px; border-radius: 7px; background: #ff0033; }
+  .lv-play::after { content: ""; position: absolute; left: 13px; top: 6px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent #fff; }
+  .lv-txt { font: 700 14px/1.25 'Trebuchet MS', sans-serif; }
+  .lv-txt small { display: block; font: 700 13px 'Kalam', cursive; color: #b3261e; margin-bottom: 2px; }
+  .letter-sign { font-size: 18px; font-weight: 700; margin-top: 4px; }
+  .letter-foot { display: flex; justify-content: flex-end; border-top: 1px dashed rgba(58,36,21,.3); padding-top: 10px; }
+  .la-card { font: 700 16px 'Kalam', cursive; cursor: pointer; color: #3a2415; background: #f4c430; border: 0; border-radius: 8px; min-height: 40px; padding: 4px 14px 2px; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+  .la-card:hover { background: #ffd95a; }
+  .letter :focus-visible { outline: 2px solid #b3261e; outline-offset: 2px; }
+  .letter h2:focus { outline: none; }
+  @media (max-width: 420px) { .letter { padding: 18px 16px 14px; } .letter h2 { font-size: 22px; } .letter p, .letter-asks { font-size: 15px; } }
+  @media (prefers-reduced-motion: reduce) { .letter { animation: none; } }
+
+  /* ---------- Visiting card (opens from the billboard or the letter) ---------- */
   .msg-dlg { border: 0; padding: 0; background: none; color: #ece7df; max-width: 100vw; max-height: 100dvh; width: 100vw; height: 100dvh; overflow: hidden auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .msg-dlg::backdrop { background: rgba(8,10,14,.68); }
   .vc-scene { width: min(660px, calc(100vw - 24px)); min-height: 100%; box-sizing: border-box; margin: 0 auto; padding: 24px 0 14px; display: flex; flex-direction: column; justify-content: center; gap: 16px; perspective: 1400px; pointer-events: none; }
@@ -133,7 +224,20 @@
   .vc-face::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(420px circle at var(--gx, 80%) var(--gy, 0%), rgba(255,255,255,.17), transparent 65%); }
   .vc-back { transform: rotateY(180deg); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   .vc-dots { display: flex; gap: 8px; margin-bottom: 14px; }
-  .vc-dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; } .vc-dots i:nth-child(2) { background: #febc2e; } .vc-dots i:nth-child(3) { background: #28c840; }
+  /* window buttons: red closes, yellow minimises, green flips the card */
+  .vc-dots button {
+    position: relative; width: 14px; height: 14px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+    background: #ff5f57; color: rgba(60,0,0,.75); font: 700 11px/14px -apple-system, 'Segoe UI', sans-serif; text-align: center;
+  }
+  .vc-dots button::before { content: ""; position: absolute; inset: -8px; }   /* bigger tap target */
+  .vc-dots button::after { content: attr(data-g); opacity: 0; transition: opacity .12s; }
+  .vc-dots:hover button::after, .vc-dots button:focus-visible::after { opacity: 1; }
+  .vc-dots .vd-min { background: #febc2e; color: rgba(90,50,0,.75); }
+  .vc-dots .vd-flip { background: #28c840; color: rgba(0,60,0,.75); }
+  .vc-dots button:focus-visible { outline: 2px solid #ffe07a; outline-offset: 2px; }
+  .vc h2:focus { outline: none; }
+  @media (hover: none) { .vc-dots { gap: 12px; } .vc-dots button { width: 18px; height: 18px; font-size: 13px; line-height: 18px; } .vc-dots button::after { opacity: 1; } }
+  .vc-in.minimise { animation: none; transition: transform .32s cubic-bezier(.5,0,.75,0), opacity .32s; transform: translateY(42vh) scale(.06); opacity: 0; }
   .vc-back .vc-dots { position: absolute; left: 24px; top: 18px; }
   .vc-top { display: flex; gap: 22px; }
   .vc-photo { flex: none; width: 138px; height: 184px; border-radius: 12px; background-size: 235%; background-position: 58% 13%; box-shadow: 0 0 0 3px #f4c430, 0 10px 20px rgba(0,0,0,.45); }
@@ -195,6 +299,8 @@
     .login-time { font-size: 44px; }
     .logout { font-size: 50px; }
     .remain, .note { font-size: 21px; }
+    .promo a { font-size: 15px; padding: 4px 8px 2px; gap: 6px; }
+    .promo small { font-size: 9.5px; }
   }
 
   /* Phones & tablets in portrait: board docked along the bottom, scene swipeable above it */
@@ -207,21 +313,21 @@
       grid-template-columns: 1fr 1fr; column-gap: 16px; row-gap: 2px; align-content: center;
       max-width: 760px; margin: 0 auto;
     }
-    .remain, .chalkline, .note, .shoplinks, .chai-btn { grid-column: 1 / -1; }
+    .remain, .chalkline, .note, .shoplinks, .chai-btn, .promo { grid-column: 1 / -1; }
+    .promo { grid-template-columns: 1fr 1fr; }
     .logout { font-size: clamp(32px, 9vw, 46px); }
     .login-time { font-size: clamp(28px, 8vw, 36px); }
     .lbl { font-size: 15px; }
     .remain { font-size: 18px; }
     .note { font-size: 18px; min-height: 0; }
-    .shoplinks { display: flex; gap: 8px; margin-top: 8px; }
-    .shoplinks a {
-      flex: 1; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-decoration: none; border-radius: 4px; font-family: 'Kalam', cursive; font-weight: 700; font-size: 16px; line-height: 1.05;
-      border: 1px solid rgba(255,255,255,.25); box-shadow: 0 3px 0 rgba(0,0,0,.35);
-    }
-    .shoplinks a small { font-family: 'Trebuchet MS', sans-serif; font-size: 10px; font-weight: 600; opacity: .85; }
-    .shoplinks a:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 2px; }
-    .sl-gh { background: #24292f; color: #fff; } .sl-li { background: #0a66c2; color: #fff; } .sl-pf { background: #f4c430; color: #4a1d0e; }
+    .site-dock { display: none; }
+    .shoplinks { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin-top: 10px; justify-items: center; }
+    .shoplinks a { display: block; text-decoration: none; outline: none; }
+    .shoplinks .vc-ico { width: min(36px, 9vw); height: min(36px, 9vw); border-radius: 10px; }
+    .shoplinks .vc-ico svg { width: 60%; height: 60%; }
+    .shoplinks .dk-lbl { display: none; }
+    .shoplinks a:active .vc-ico { transform: scale(.88); }
+    .shoplinks a:focus-visible .vc-ico { box-shadow: 0 0 0 3px #ffe07a; }
     nav.sr-only { display: none; }
     .hint {
       display: block; position: fixed; bottom: calc(var(--boardH, 30vh) + 14px); left: 50%; transform: translateX(-50%); z-index: 3;
@@ -241,6 +347,10 @@
     .remain, .note { font-size: 15px; }
     .chalkline { margin: 3px 0 0; }
     .chai-btn { font-size: 14px; min-height: 32px; margin-top: 4px; padding: 2px 10px 0; }
+    .promo { grid-template-columns: 1fr; gap: 5px; margin-top: 6px; }
+    .promo a { min-height: 30px; font-size: 13px; padding: 2px 8px 0; gap: 6px; border-radius: 6px; }
+    .promo small { display: none; }
+    .pr-yt svg { width: 18px; height: 13px; }
   }
 </style>
 </head>
@@ -250,10 +360,13 @@
   <a href="https://github.com/echobash" target="_blank" rel="noopener">GitHub — echobash</a>
   <a href="https://www.linkedin.com/in/echobash" target="_blank" rel="noopener">LinkedIn — echobash</a>
   <a href="https://echobash.com" target="_blank" rel="noopener">Portfolio — echobash.com</a>
+  <a href="https://www.youtube.com/@echobash" target="_blank" rel="noopener">YouTube — @echobash</a>
 </nav>
 
 <button type="button" class="sr-only msg-open" id="msgOpen" aria-haspopup="dialog">Read a message from Ali</button>
+<button type="button" class="sr-only msg-open" id="cardOpen" aria-haspopup="dialog">Open Ali's visiting card</button>
 
+<nav class="site-dock" id="siteDock" aria-label="Ali's profiles"></nav>
 <div class="hint" id="hint" aria-hidden="true">← swipe to explore →</div>
 <aside class="board" id="board" aria-label="Office time calculator">
   <div class="rope"><span class="nail"></span></div>
@@ -279,11 +392,17 @@
     </svg>
     <div class="note" id="note"></div>
     <button type="button" class="chai-btn" id="chaiBtn" aria-haspopup="dialog">&#x2615; Buy me a chai</button>
-    <nav class="shoplinks" aria-label="Links">
-      <a class="sl-gh" href="https://github.com/echobash" target="_blank" rel="noopener">GitHub<small>/echobash</small></a>
-      <a class="sl-li" href="https://www.linkedin.com/in/echobash" target="_blank" rel="noopener">LinkedIn<small>/in/echobash</small></a>
-      <a class="sl-pf" href="https://echobash.com" target="_blank" rel="noopener">Portfolio<small>echobash.com</small></a>
+    <nav class="promo" aria-label="Follow Ali">
+      <a class="pr-yt" href="https://www.youtube.com/@echobash?sub_confirmation=1" target="_blank" rel="noopener">
+        <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11 5.5v9l8-4.5z" fill="#ff0033"/></svg>
+        <span>Subscribe<small>YouTube &middot; @echobash</small></span>
+      </a>
+      <a class="pr-li" id="openToWork" href="https://lnkd.in/p/gwcHt8DA" target="_blank" rel="noopener">
+        <span class="pr-dot" aria-hidden="true"></span>
+        <span>Open to work<small>Ready to relocate</small></span>
+      </a>
     </nav>
+    <nav class="shoplinks" id="boardDock" aria-label="Ali's profiles"></nav>
   </div>
 </aside>
 
@@ -307,16 +426,46 @@
   </div>
 </dialog>
 
+<dialog class="letter-dlg" id="letterDlg" aria-labelledby="letterTitle">
+  <div class="letter">
+    <button type="button" class="letter-x" id="letterClose" aria-label="Close">&times;</button>
+    <h2 id="letterTitle" tabindex="-1" autofocus>Hey, thanks for stopping by! &#x1F44B;</h2>
+    <p>I'm <b>Ali</b>, the guy who made Chalo. I'm <mark>looking for my next role</mark> as a Senior Platform, Backend or AI Engineer, and I'm <mark>open to relocation</mark>. Could you help me with one minute of your time?</p>
+    <ol class="letter-asks">
+      <li>
+        <b>Refer me</b> if your company is hiring, or pass my name to someone who is.
+        <a class="la-btn la-mail" href="mailto:anwarali377@gmail.com?subject=Referral%20for%20Ali">Email me</a>
+      </li>
+      <li>
+        <b>Comment &ldquo;CFBR&rdquo;</b> on my LinkedIn post, and ask your friends to do the same. Every comment pushes it to more recruiters.
+        <a class="la-btn la-li" href="https://lnkd.in/p/gwcHt8DA" target="_blank" rel="noopener">Open my post</a>
+      </li>
+      <li>
+        <b>Subscribe to my tech YouTube channel.</b> I'll keep making more videos.
+        <a class="la-btn la-yt" href="https://www.youtube.com/@echobash?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+        <a class="la-video" href="https://youtu.be/5xGiSKXfdF8?t=161" target="_blank" rel="noopener">
+          <span class="lv-thumb"><img src="https://i.ytimg.com/vi/5xGiSKXfdF8/mqdefault.jpg" alt="" width="120" height="68" loading="lazy"><span class="lv-play" aria-hidden="true"></span></span>
+          <span class="lv-txt"><small>Check out a video</small>How Encryption Actually Protects Your Data</span>
+        </a>
+      </li>
+    </ol>
+    <p class="letter-sign">Thank you, it means a lot!<br>&mdash; Ali</p>
+    <div class="letter-foot">
+      <button type="button" class="la-card" id="letterCard">See my visiting card &rarr;</button>
+    </div>
+  </div>
+</dialog>
+
 <dialog class="msg-dlg" id="msgDlg" aria-label="Ali Anwar's visiting card">
   <div class="vc-scene">
     <div class="vc-in"><div class="vc-tilt" id="vcTilt"><div class="vc" id="vc">
       <section class="vc-face vc-front" id="vcFront">
-        <div class="vc-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="vc-dots"><button type="button" class="vd-close" data-g="&times;" aria-label="Close card"></button><button type="button" class="vd-min" data-g="&minus;" aria-label="Minimise card"></button><button type="button" class="vd-flip" data-g="&harr;" aria-label="Flip card"></button></div>
         <div class="vc-top">
           <div class="vc-photo" id="vcPhoto" role="img" aria-label="Photo of Ali Anwar"></div>
           <div class="vc-who">
             <div class="vc-cmd" style="--n:8;--d:.7s">$ whoami</div>
-            <div class="vc-out" style="--d:1s"><h2>Ali Anwar</h2><p class="vc-role">Senior Platform Engineer</p></div>
+            <div class="vc-out" style="--d:1s"><h2 tabindex="-1" autofocus>Ali Anwar</h2><p class="vc-role">Senior Platform Engineer</p></div>
             <div class="vc-cmd" style="--n:21;--d:1.1s">$ cat looking_for.txt</div>
             <div class="vc-out" style="--d:1.5s">
               <p class="vc-want">Senior Platform, Senior Backend or AI Engineer roles</p>
@@ -344,14 +493,14 @@
         </div>
       </section>
       <section class="vc-face vc-back" id="vcBack" inert>
-        <div class="vc-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="vc-dots"><button type="button" class="vd-close" data-g="&times;" aria-label="Close card"></button><button type="button" class="vd-min" data-g="&minus;" aria-label="Minimise card"></button><button type="button" class="vd-flip" data-g="&harr;" aria-label="Flip card"></button></div>
         <div class="vc-brand">ECHOBASH</div>
         <svg class="vc-qr" id="vcQr" shape-rendering="crispEdges" role="img" aria-label="QR code with Ali's contact details"><rect width="100%" height="100%" fill="#fff"/><path fill="#14110f"/></svg>
         <p class="vc-scan">Scan to save my contact</p>
         <p class="vc-work">Working across Backend Engineering, DevOps, Distributed Systems &amp; Cybersecurity.</p>
       </section>
     </div></div></div>
-    <div class="vc-bar"><button type="button" id="vcFlip">Flip card</button><button type="button" id="msgClose">Close</button></div>
+    <div class="vc-bar"><button type="button" id="vcFlip">Flip card</button></div>
   </div>
 </dialog>
 
@@ -610,25 +759,71 @@ let makeQr;
   });
 }
 
-/* ---------- Message from Ali: the chaiwala calls out until it's been read today ---------- */
+/* ---------- Letter from Ali: the chaiwala calls out until it's been read today ---------- */
 const MSG_KEY = 'chalo-msg-read';
 let msgRead = sGet(MSG_KEY) === new Date().toDateString();
-function flipCard(back = !$('vc').classList.contains('flip')) {
-  $('vc').classList.toggle('flip', back);
-  $('vcFront').inert = back; $('vcBack').inert = !back;
-}
+const showDlg = (dlg) => { if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', ''); };
 function openMsg() {
-  $('vcPhoto').style.backgroundImage = `url(${YOU_IMG.src})`;
-  const dlg = $('msgDlg');
-  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
-  flipCard(false);
+  showDlg($('letterDlg'));
   msgRead = true; sSet(MSG_KEY, new Date().toDateString());
   if (reduced.matches) render(0);
 }
 {
-  const dlg = $('msgDlg');
+  const dlg = $('letterDlg');
   $('msgOpen').addEventListener('click', openMsg);
-  $('msgClose').addEventListener('click', () => dlg.close());
+  $('letterClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  $('letterCard').addEventListener('click', () => { dlg.close(); openCard(); });
+}
+
+/* ---------- Profile dock: same icons as the visiting card, always on screen ---------- */
+{
+  const src = [...$('vcDock').children];
+  for (const dock of [$('siteDock'), $('boardDock')]) {
+    for (const a of src) {
+      const c = a.cloneNode(true);
+      c.removeAttribute('data-url');
+      const name = a.textContent.trim();
+      [...c.childNodes].forEach((n) => { if (n.nodeType === 3) n.remove(); });
+      const lbl = document.createElement('span'); lbl.className = 'dk-lbl'; lbl.textContent = name; c.append(lbl);
+      c.setAttribute('aria-label', name);
+      dock.append(c);
+    }
+  }
+  // icons swell near the mouse, like a Mac dock
+  const dock = $('siteDock'), items = [...dock.children];
+  dock.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || reduced.matches) return;
+    items.forEach((a) => {
+      const r = a.getBoundingClientRect(), dx = Math.abs(e.clientX - (r.left + r.width / 2));
+      a.style.setProperty('--s', 1 + .45 * Math.max(0, 1 - dx / 110));
+    });
+  });
+  dock.addEventListener('pointerleave', () => items.forEach((a) => a.style.removeProperty('--s')));
+}
+
+/* ---------- Visiting card: opens from the billboard photo (or the letter) ---------- */
+function flipCard(back = !$('vc').classList.contains('flip')) {
+  $('vc').classList.toggle('flip', back);
+  $('vcFront').inert = back; $('vcBack').inert = !back;
+}
+function openCard() {
+  $('vcPhoto').style.backgroundImage = `url(${YOU_IMG.src})`;
+  showDlg($('msgDlg'));
+  flipCard(false);
+}
+{
+  const dlg = $('msgDlg');
+  $('cardOpen').addEventListener('click', openCard);
+  dlg.querySelectorAll('.vd-close').forEach((b) => b.addEventListener('click', () => dlg.close()));
+  dlg.querySelectorAll('.vd-flip').forEach((b) => b.addEventListener('click', () => flipCard()));
+  // minimise: the card shrinks down out of view, then the dialog closes
+  const inner = dlg.querySelector('.vc-in');
+  dlg.querySelectorAll('.vd-min').forEach((b) => b.addEventListener('click', () => {
+    if (reduced.matches) { dlg.close(); return; }
+    inner.classList.add('minimise');
+    setTimeout(() => { dlg.close(); inner.classList.remove('minimise'); }, 330);
+  }));
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   $('vcFlip').addEventListener('click', () => flipCard());
 
@@ -861,6 +1056,10 @@ function drawYou(g) {
   g.fillStyle = '#23272b'; g.fillRect(BB.x - 4, BB.y - 4, BB.w + 8, BB.h + 8);
   if (YOU_IMG.complete && YOU_IMG.naturalWidth) g.drawImage(YOU_IMG, BB.x, BB.y, BB.w, BB.h);
   g.fillStyle = 'rgba(255,255,255,.06)'; g.beginPath(); g.moveTo(BB.x, BB.y); g.lineTo(BB.x + BB.w * .45, BB.y); g.lineTo(BB.x, BB.y + BB.h * .5); g.closePath(); g.fill();
+  // caption strip: the billboard opens the visiting card
+  g.fillStyle = 'rgba(20,16,14,.78)'; g.fillRect(BB.x, BB.y + BB.h - 22, BB.w, 22);
+  g.fillStyle = '#f4c430'; g.textAlign = 'center'; g.font = "700 13px Kalam, 'Trebuchet MS', sans-serif";
+  g.fillText('My visiting card \u2197', BB.x + BB.w / 2, BB.y + BB.h - 6); g.textAlign = 'start';
   // small lamps on arms, pointing up at the board
   for (const lx of BB_LAMPS) {
     g.strokeStyle = '#3d4248'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(lx, bot + 4); g.lineTo(lx, bot + 14); g.stroke();
@@ -877,16 +1076,17 @@ function lightBillboard(g, a) {
     glow(g, lx, bot + 9, 8, [255, 236, 190], .9 * a);
   }
 }
-// Your links as three small shops on the ground floor under the billboard.
+// Your links as small shops on the ground floor under the billboard.
 const SHOPS = [
   { name: 'GitHub',    sub: '/echobash',    url: 'https://github.com/echobash',          bg: '#24292f', fg: '#ffffff', sh: '#5b636b' },
   { name: 'LinkedIn',  sub: '/in/echobash', url: 'https://www.linkedin.com/in/echobash', bg: '#0a66c2', fg: '#ffffff', sh: '#3d7fb8' },
   { name: 'Portfolio', sub: 'echobash.com', url: 'https://echobash.com',                 bg: '#f4c430', fg: '#4a1d0e', sh: '#b88f2a' },
+  { name: 'YouTube',   sub: '@echobash',    url: 'https://www.youtube.com/@echobash?sub_confirmation=1', bg: '#ff0033', fg: '#ffffff', sh: '#b8202f' },
 ];
 const LINKS = [];   // clickable sign rectangles (world coords + layer)
 function drawLinkShops(g) {
   LINKS.length = 0;
-  const x0 = YOU_BLD.x + 4, sw = (YOU_BLD.w - 8 - 8) / 3;
+  const x0 = YOU_BLD.x + 4, sw = (YOU_BLD.w - 8 - 4 * (SHOPS.length - 1)) / SHOPS.length;
   g.fillStyle = shade('#e9dcc4', .85); g.fillRect(YOU_BLD.x, 436, YOU_BLD.w, 4);
   SHOPS.forEach((s, i) => {
     const x = x0 + i * (sw + 4), w = sw;
@@ -1590,40 +1790,87 @@ function drawEnvelope(g, x, y, w, h) {
   g.strokeStyle = '#b3261e'; g.lineWidth = 1.6; g.strokeRect(x, y, w, h);
   g.beginPath(); g.moveTo(x, y); g.lineTo(x + w / 2, y + h * .6); g.lineTo(x + w, y); g.stroke();
 }
+// Jar + hanging tag stay "alive" on every visit, so the letter is always easy to find
+const MSG_TAG = { x: 893, y: 353, w: 200, h: 38 };
 function drawMsgJar(g, t) {
   const { x, y, w, h } = MSG_JAR;
-  glow(g, x + w / 2, y + h / 2, 46, [255, 225, 130], msgRead ? .25 : .5 + Math.sin(t * 3) * .2);
+  const beat = Math.max(0, Math.sin(t * 4));            // 0..1 heartbeat
+  glow(g, x + w / 2, y + h / 2, 46 + beat * 14, [255, 225, 130], .45 + beat * .3);
+  g.save();
+  const k = 1 + beat * .08; g.translate(x + w / 2, y + h); g.scale(k, k); g.translate(-(x + w / 2), -(y + h));
   g.fillStyle = '#4f8a8c'; rr(g, x, y, w, h, 6); g.fill();
   g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 1.5; g.stroke();
   g.fillStyle = '#f4c430'; g.fillRect(x + 2, y - 8, w - 4, 9);
-  drawEnvelope(g, x + 6, y + 18 + (msgRead ? 0 : Math.sin(t * 3) * 3), w - 12, 21);
+  drawEnvelope(g, x + 6, y + 18 + Math.sin(t * 3) * 3, w - 12, 21);
   if (!msgRead) { g.fillStyle = '#e53935'; g.beginPath(); g.arc(x + w, y, 8, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = "700 12px 'Trebuchet MS', sans-serif"; g.textAlign = 'center'; g.fillText('1', x + w, y + 4); g.textAlign = 'start'; }
+  g.restore();
+  drawMsgTag(g, t);
 }
-function drawMsgBubble(g) {
+// small paper tag hanging off the shelf under the jar
+function drawMsgTag(g, t) {
+  const { x, y, w, h } = MSG_TAG, cx = x + w / 2, sway = Math.sin(t * 1.6) * .025;
+  g.save();
+  g.translate(cx, 349); g.rotate(sway); g.translate(-cx, -349);
+  g.strokeStyle = '#3a2415'; g.lineWidth = 1.2;
+  g.beginPath(); g.moveTo(x + 18, 349); g.lineTo(x + 18, y + 2); g.moveTo(x + w - 18, 349); g.lineTo(x + w - 18, y + 2); g.stroke();
+  g.fillStyle = 'rgba(0,0,0,.25)'; rr(g, x + 2, y + 3, w, h, 6); g.fill();
+  g.fillStyle = '#fff3c4'; rr(g, x, y, w, h, 6); g.fill();
+  g.strokeStyle = '#b3261e'; g.lineWidth = 1.5; g.stroke();
+  g.textAlign = 'center'; g.fillStyle = '#3a2415';
+  g.font = "700 13px Kalam, 'Trebuchet MS', sans-serif"; g.fillText('A message from the creator', cx, y + 16);
+  g.fillStyle = Math.sin(t * 5) > -.3 ? '#b3261e' : '#e8710a';
+  g.font = "700 12px Kalam, 'Trebuchet MS', sans-serif"; g.fillText('\u{1F446} click here', cx, y + 31);
+  g.textAlign = 'start';
+  g.restore();
+}
+// "Tap here" cue: expanding rings and a bobbing pointing hand
+function drawTapCue(g, cx, cy, t) {
+  for (let k = 0; k < 2; k++) {
+    const p = ((t * .8 + k * .5) % 1);
+    g.strokeStyle = `rgba(229,57,53,${(1 - p) * .9})`; g.lineWidth = 3;
+    g.beginPath(); g.arc(cx, cy, 6 + p * 22, 0, 7); g.stroke();
+  }
+  g.font = "36px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+  g.textAlign = 'center'; g.textBaseline = 'top';
+  g.fillText('\u{1F446}', cx + 4, cy + 4 + Math.abs(Math.sin(t * 4)) * 7);
+  g.textBaseline = 'alphabetic'; g.textAlign = 'start';
+}
+// gentle "breathing" pulse so the bubble keeps catching the eye
+function pulseAround(g, ax, ay, t) {
+  const k = 1 + Math.max(0, Math.sin(t * 4)) * .045;
+  g.translate(ax, ay); g.scale(k, k); g.translate(-ax, -ay);
+}
+function drawMsgBubble(g, t) {
   if (msgRead) return;
   const { x, y, w, h } = MSG_BUB;
+  g.save(); pulseAround(g, 852, 384, t);
   g.fillStyle = '#fffaf0'; g.strokeStyle = '#4a2a16'; g.lineWidth = 2.5; g.lineJoin = 'round';
   rr(g, x, y, w, h, 14); g.stroke(); g.fill();
   g.beginPath(); g.moveTo(x + w - 34, y + h - 1.5); g.lineTo(852, 384); g.lineTo(x + w - 14, y + h - 1.5); g.stroke(); g.fill();
   g.textAlign = 'center'; g.fillStyle = '#3a2415';
   g.font = "700 17px Kalam, 'Trebuchet MS', sans-serif"; g.fillText("Hey, there's a message", x + w / 2, y + 26);
-  g.fillStyle = '#b3261e'; g.fillText('for you. Click here!', x + w / 2, y + 49);
+  g.fillStyle = Math.sin(t * 5) > -.3 ? '#b3261e' : '#e8710a'; g.fillText('for you. Click here!', x + w / 2, y + 49);
   g.textAlign = 'start';
+  g.restore();
+  drawTapCue(g, x + 26, y + h + 8, t);
 }
-function drawMsgNote(g) {
+function drawMsgNote(g, t) {
   const { x, y, w, h } = MSG_NOTE;
+  g.save(); if (!msgRead) pulseAround(g, x + w / 2, y, t);
   g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x + 4, y + 5, w, h);
   g.fillStyle = '#fff3c4'; g.fillRect(x, y, w, h);
   g.fillStyle = '#e53935'; g.beginPath(); g.arc(x + w / 2, y + 6, 5, 0, 7); g.fill();
   g.textAlign = 'center'; g.fillStyle = '#3a2415';
   g.font = "700 18px Kalam, 'Trebuchet MS', sans-serif"; g.fillText("There's a message", x + w / 2, y + 38);
-  g.fillStyle = '#b3261e'; g.fillText('for you. Click here!', x + w / 2, y + 64);
+  g.fillStyle = Math.sin(t * 5) > -.3 ? '#b3261e' : '#e8710a'; g.fillText('for you. Click here!', x + w / 2, y + 64);
   g.textAlign = 'start';
+  g.restore();
+  if (!msgRead) drawTapCue(g, x + w - 26, y + h - 4, t);
 }
 function msgAt(cx, cy) {
   const wx = (cx - OX - px * PAR.mid) / S, wy = (cy - OY) / S;
   const hit = (r) => wx >= r.x - 8 && wx <= r.x + r.w + 8 && wy >= r.y - 12 && wy <= r.y + r.h + 8;
-  return cur.shutter > .6 ? hit(MSG_NOTE) : hit(MSG_JAR) || (!msgRead && hit(MSG_BUB));
+  return cur.shutter > .6 ? hit(MSG_NOTE) : hit(MSG_JAR) || hit(MSG_TAG) || (!msgRead && hit(MSG_BUB));
 }
 function glowSmall(g, x, y, t) { g.fillStyle = '#ffb347'; g.beginPath(); g.ellipse(x, y - 4, 3, 6 + Math.sin(t * 20), 0, 0, 7); g.fill(); }
 
@@ -1785,7 +2032,7 @@ function render(dt) {
   ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 1; for (let k2 = -6; k2 <= 6; k2 += 4) { ctx.beginPath(); ctx.moveTo(k2, 32); ctx.lineTo(k2, 48); ctx.stroke(); }
   ctx.restore();
 
-  drawMsgBubble(ctx);
+  drawMsgBubble(ctx, t);
 
   // mid people (standing at counter + rider)
   const rs = riderState(t);
@@ -1806,7 +2053,7 @@ function render(dt) {
     ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 2;
     for (let y = 270; y < 262 + sh; y += 9) { ctx.beginPath(); ctx.moveTo(614, y); ctx.lineTo(1136, y); ctx.stroke(); }
     ctx.fillStyle = '#5d6369'; ctx.fillRect(614, 258 + sh, 522, 8);
-    if (P.shutter > .6) drawMsgNote(ctx);
+    if (P.shutter > .6) drawMsgNote(ctx, t);
   }
 
   /* near layer: benches, seated people, dog */
@@ -1878,6 +2125,10 @@ function frame(now) {
 function start() { if (!raf && !reduced.matches && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
 
 document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else { tick(); start(); } });
+function cardAt(cx, cy) {
+  const wx = (cx - OX - px * PAR.far) / S, wy = (cy - OY) / S;
+  return wx >= BB.x - 4 && wx <= BB.x + BB.w + 4 && wy >= BB.y - 4 && wy <= BB.y + BB.h + 4;
+}
 function linkAt(cx, cy) {
   for (const l of LINKS) {
     const wx = (cx - OX - px * PAR[l.layer]) / S, wy = (cy - OY) / S;
@@ -1885,8 +2136,8 @@ function linkAt(cx, cy) {
   }
   return null;
 }
-window.addEventListener('pointermove', (e) => { pxT = (e.clientX / W - .5) * -2; cv.style.cursor = msgAt(e.clientX, e.clientY) || linkAt(e.clientX, e.clientY) ? 'pointer' : ''; });
-cv.addEventListener('click', (e) => { if (dragMoved > 8) return; if (msgAt(e.clientX, e.clientY)) { openMsg(); return; } const l = linkAt(e.clientX, e.clientY); if (l) window.open(l.url, '_blank', 'noopener'); });
+window.addEventListener('pointermove', (e) => { pxT = (e.clientX / W - .5) * -2; cv.style.cursor = msgAt(e.clientX, e.clientY) || cardAt(e.clientX, e.clientY) || linkAt(e.clientX, e.clientY) ? 'pointer' : ''; });
+cv.addEventListener('click', (e) => { if (dragMoved > 8) return; if (msgAt(e.clientX, e.clientY)) { openMsg(); return; } if (cardAt(e.clientX, e.clientY)) { openCard(); return; } const l = linkAt(e.clientX, e.clientY); if (l) window.open(l.url, '_blank', 'noopener'); });
 window.addEventListener('resize', () => { clearTimeout(resize._t); resize._t = setTimeout(resize, 120); });
 reduced.addEventListener?.('change', () => { if (reduced.matches) { cancelAnimationFrame(raf); raf = 0; T = 3.3; cur = clone(target); render(0); } else start(); });
 
