@@ -161,6 +161,69 @@
   .chai-app.pt { background: #00baf2; color: #002e6e; }
   .chai-other { display: inline-block; margin-top: 8px; font-size: 14px; color: #dfe8e1; }
   .chai-app:focus-visible, .chai-other:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 2px; }
+  /* ---------- Echobash TV (opens from the big TV next to the stall) ---------- */
+  .tv-dlg { padding: 0; border: 0; background: none; width: min(1040px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; color: #e8ecf4; }
+  .tv-dlg::backdrop { background: rgba(6,9,16,.78); }
+  .tv-box {
+    position: relative; box-sizing: border-box; padding: 22px 24px 20px; border-radius: 16px;
+    background: radial-gradient(120% 80% at 0 0, #16213a 0, #0b1020 55%, #090d18 100%);
+    border: 1px solid #26314a; box-shadow: 0 30px 80px rgba(0,0,0,.6);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    animation: tvIn .4s cubic-bezier(.2,.9,.3,1.1) both;
+  }
+  @keyframes tvIn { from { transform: scale(.6) translateY(-40px); opacity: 0; filter: brightness(3); } }
+  .tv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin: 0 40px 16px 0; flex-wrap: wrap; }
+  .tv-eye { font: 600 13px ui-monospace, Menlo, Consolas, monospace; color: #6ea8ff; }
+  .tv-head h2 { margin: 2px 0 4px; font-size: clamp(22px, 3vw, 32px); line-height: 1.15; font-weight: 800; letter-spacing: -.02em; color: #fff; outline: none; }
+  .tv-head p { margin: 0; color: #9aa6bd; font-size: 15px; }
+  .tv-sub { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 10px; background: #ff0033; color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 6px 20px rgba(255,0,51,.35); animation: tvSubPulse 2.4s ease-in-out infinite; }
+  .tv-sub svg { width: 20px; height: 20px; }
+  @keyframes tvSubPulse { 50% { box-shadow: 0 6px 28px rgba(255,0,51,.65); transform: translateY(-1px); } }
+  .tv-x { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; font-size: 28px; line-height: 1; color: #c9d2e3; background: none; border: 0; cursor: pointer; border-radius: 8px; }
+  .tv-x:hover { background: rgba(255,255,255,.08); }
+  .tv-main { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+  .tv-set { position: relative; padding: 14px 14px 26px; border-radius: 18px; background: linear-gradient(160deg, #8a5a33, #5c3a1f 60%, #4a2e18); box-shadow: inset 0 2px 0 rgba(255,255,255,.18), inset 0 -4px 0 rgba(0,0,0,.3), 0 14px 30px rgba(0,0,0,.45); }
+  .tv-set::after { content: 'ECHOBASH TV'; position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 700 10px ui-monospace, Menlo, monospace; letter-spacing: .3em; color: rgba(255,230,190,.55); }
+  .tv-screen { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; box-shadow: inset 0 0 0 3px #1b120a, 0 0 0 2px #2b1c10; }
+  .tv-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .tv-poster { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #000 center / cover no-repeat; }
+  .tv-poster::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 2px, transparent 2px 4px), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45)); }
+  .tv-play { position: absolute; left: 50%; top: 50%; width: 76px; height: 54px; margin: -27px 0 0 -38px; border-radius: 14px; background: #ff0033; box-shadow: 0 8px 24px rgba(0,0,0,.5); transition: transform .2s; }
+  .tv-play::after { content: ''; position: absolute; left: 31px; top: 15px; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #fff; }
+  .tv-poster:hover .tv-play, .tv-poster:focus-visible .tv-play { transform: scale(1.12); }
+  .tv-poster:focus-visible { outline: 3px solid #ffd23f; outline-offset: -3px; }
+  .tv-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font: 600 12px ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; border: 1px solid currentColor; }
+  .tv-tag.sec { color: #ff6b6b; background: rgba(255,80,80,.08); }
+  .tv-tag.sys { color: #b69cff; background: rgba(160,130,255,.08); }
+  .tv-tag.net { color: #6ec1ff; background: rgba(90,170,255,.08); }
+  .tv-now h3 { margin: 12px 0 6px; font-size: 22px; line-height: 1.2; color: #fff; }
+  .tv-now p { margin: 0 0 16px; color: #9aa6bd; font-size: 15px; }
+  .tv-now-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .tv-watch { color: #e8ecf4; font-weight: 600; font-size: 15px; text-decoration: none; padding: 10px 4px; }
+  .tv-watch:hover { text-decoration: underline; }
+  .tv-list-h { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 10px; font: 600 13px ui-monospace, Menlo, monospace; color: #9aa6bd; }
+  .tv-list-h a { color: #e8ecf4; text-decoration: none; font-family: system-ui, sans-serif; font-weight: 600; font-size: 14px; padding: 8px 12px; border: 1px solid #2c3852; border-radius: 10px; }
+  .tv-list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 12px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x mandatory; }
+  .tv-item { display: flex; flex-direction: column; justify-content: flex-start; scroll-snap-align: start; text-align: left; padding: 0; cursor: pointer; color: inherit; font: inherit; background: #111a2e; border: 1px solid #26314a; border-radius: 12px; overflow: hidden; transition: transform .18s, border-color .18s; }
+  .tv-item:hover { transform: translateY(-3px); border-color: #3d4d70; }
+  .tv-item[aria-current="true"] { border-color: #ff0033; box-shadow: 0 0 0 1px #ff0033; }
+  .tv-item img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+  .tv-item span { display: block; padding: 8px 10px 0; }
+  .tv-item b { display: block; padding: 4px 10px 10px; font-size: 14px; line-height: 1.3; color: #fff; }
+  .tv-item .tv-tag { font-size: 10px; padding: 2px 7px; }
+  .tv-item[aria-current="true"] b::before { content: '\25B6  '; color: #ff3355; }
+  @media (max-width: 760px) {
+    .tv-box { padding: 16px 14px 14px; }
+    .tv-main { grid-template-columns: 1fr; gap: 12px; }
+    .tv-set { padding: 8px 8px 20px; border-radius: 14px; }
+    .tv-now h3 { font-size: 19px; margin-top: 8px; }
+    .tv-list { grid-auto-columns: 62%; }
+  }
+  .tv-peek { position: fixed; left: 0; top: calc((100dvh - var(--boardH, 0px)) * .3); z-index: 3; display: flex; align-items: center; gap: 6px; padding: 8px 12px 8px 8px; border: 0; border-radius: 0 12px 12px 0; background: #ff0033; color: #fff; font: 700 14px system-ui, sans-serif; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.35); animation: tvPeek 1.6s ease-in-out infinite; }
+  .tv-peek[hidden] { display: none; }
+  .tv-peek small { display: block; font-size: 11px; font-weight: 600; opacity: .9; }
+  @keyframes tvPeek { 50% { transform: translateX(5px); box-shadow: 0 6px 26px rgba(255,0,51,.7); } }
+  @media (prefers-reduced-motion: reduce) { .tv-box, .tv-sub, .tv-peek { animation: none; } }
   /* ---------- Letter from Ali (opens from the stall) ---------- */
   .letter-dlg { padding: 0; border: 0; background: none; width: min(460px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; }
   .letter-dlg::backdrop { background: rgba(10,14,12,.6); }
@@ -373,6 +436,8 @@
 
 <button type="button" class="sr-only msg-open" id="msgOpen" aria-haspopup="dialog">Read a message from Ali</button>
 <button type="button" class="sr-only msg-open" id="cardOpen" aria-haspopup="dialog">Open Ali's visiting card</button>
+<button type="button" class="tv-peek" id="tvPeek" hidden aria-label="Open Echobash TV: Ali's videos">&#x1F4FA; <span>Echobash TV<small>&larr; tap to watch</small></span></button>
+<button type="button" class="sr-only msg-open" id="tvOpen" aria-haspopup="dialog">Watch Ali's videos on Echobash TV</button>
 
 <nav class="site-dock" id="siteDock" aria-label="Ali's profiles"></nav>
 <div class="hint" id="hint" aria-hidden="true">← swipe to explore →</div>
@@ -431,6 +496,36 @@
       </div>
       <a class="chai-other" data-app="other" href="#">Other UPI app</a>
     </div>
+  </div>
+</dialog>
+
+<dialog class="tv-dlg" id="tvDlg" aria-labelledby="tvTitle">
+  <div class="tv-box">
+    <button type="button" class="tv-x" id="tvClose" aria-label="Close">&times;</button>
+    <div class="tv-head">
+      <div>
+        <div class="tv-eye">// echobash tv</div>
+        <h2 id="tvTitle" tabindex="-1" autofocus>I explain the systems I build</h2>
+        <p>Short explainers on the concepts behind my day-to-day work: security, networking and system design.</p>
+      </div>
+      <a class="tv-sub" href="https://www.youtube.com/@echobash?sub_confirmation=1" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8Z"/><path fill="#ff0033" d="m9.8 15.1 5.8-3.1-5.8-3.1z"/></svg>
+        Subscribe
+      </a>
+    </div>
+    <div class="tv-main">
+      <div class="tv-set"><div class="tv-screen" id="tvScreen"></div></div>
+      <div class="tv-now" aria-live="polite">
+        <span class="tv-tag" id="tvNowTag"></span>
+        <h3 id="tvNowTitle"></h3>
+        <p id="tvNowSub"></p>
+        <div class="tv-now-row">
+          <a class="tv-watch" id="tvNowLink" href="https://www.youtube.com/@echobash" target="_blank" rel="noopener">Watch on YouTube &#x2197;</a>
+        </div>
+      </div>
+    </div>
+    <div class="tv-list-h"><span>// more episodes</span><a href="https://www.youtube.com/@echobash/videos" target="_blank" rel="noopener">All videos &rarr;</a></div>
+    <div class="tv-list" id="tvList" role="list"></div>
   </div>
 </dialog>
 
@@ -960,6 +1055,146 @@ function tweenPal(k) {
   }
 }
 const rgba = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+
+/* ---------- Echobash TV: a big TV on a bracket next to the stall, flicking through Ali's videos ---------- */
+const VIDEOS = [
+  { id: 'xUvoMwKHpsc', tag: 'sec', title: 'How Hashing Works in Backend Systems', sub: 'Passwords, tokens and integrity' },
+  { id: 'cW1LsqsfuAw', tag: 'sys', title: 'Webhooks vs Polling', sub: 'When to use which, with diagrams' },
+  { id: 'Ev7_U5njGEg', tag: 'net', title: 'How SSH Works Behind the Scenes', sub: 'Private/public keys with EC2 and GitLab' },
+  { id: '5xGiSKXfdF8', tag: 'sec', title: 'How Encryption Actually Protects Your Data', sub: 'Step by step, from plain text to cipher' },
+  { id: 'KcseJfN4jSE', tag: 'net', title: 'DNS Explained Visually', sub: 'What happens when you type a URL, on a whiteboard' },
+  { id: 'nI2D1-M7Tcc', tag: 'sys', title: 'Vertical vs Horizontal Scaling', sub: 'Bigger machine or more machines?' },
+  { id: 'W7DmAYW6M74', tag: 'sec', title: 'Encoding Is NOT Security', sub: 'What Base64 and friends really do' },
+  { id: 'w6wUvwrrZpE', tag: 'net', title: 'Reverse Proxy Explained in 5 Minutes', sub: 'Part 2 of the proxy series' },
+];
+const TV_TAGS = { sec: 'Security', sys: 'System design', net: 'Networking' };
+const TV_COLS = { sec: '#ff5c5c', sys: '#a98bff', net: '#56b4ff' };
+const TV = { x: 292, y: 282, w: 302, h: 158 };                     // cabinet, mid layer (moves with the stall)
+const TVS = { x: TV.x + 12, y: TV.y + 12, w: 246, h: 138 };        // screen (16:9)
+const TV_CH = 6;                                                    // seconds per channel
+const tvThumbs = VIDEOS.map((v) => { const im = new Image(); im.src = `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`; im.onload = () => { if (reduced.matches) render(0); }; return im; });
+const tvChannel = (t) => Math.floor(t / TV_CH) % VIDEOS.length;
+let tvPeekOn = null;   // phones: show an edge tab while the TV is panned out of view
+function drawTV(g, t) {
+  const { x, y, w, h } = TV, S2 = TVS, night = cur.bulb > .3;
+  // wall bracket into the stall's left post
+  g.fillStyle = '#3d4248'; g.fillRect(x + w - 6, y + 52, 24, 7); g.fillRect(x + w + 12, y + 36, 8, 40);
+  g.strokeStyle = '#3d4248'; g.lineWidth = 4; g.beginPath(); g.moveTo(x + w - 4, y + 90); g.lineTo(x + w + 16, y + 70); g.stroke();
+  // rabbit-ear antenna
+  g.strokeStyle = '#2a2e33'; g.lineWidth = 2.2; g.beginPath();
+  g.moveTo(x + w * .5, y); g.lineTo(x + w * .5 - 44, y - 34); g.moveTo(x + w * .5, y); g.lineTo(x + w * .5 + 38, y - 30); g.stroke();
+  g.fillStyle = '#2a2e33'; g.beginPath(); g.arc(x + w * .5 - 44, y - 34, 3, 0, 7); g.arc(x + w * .5 + 38, y - 30, 3, 0, 7); g.fill();
+  rr(g, x + w * .5 - 14, y - 6, 28, 8, 4); g.fill();
+  // glow on the wall behind the screen
+  const c = TV_COLS[VIDEOS[tvChannel(t)].tag];
+  if (night) glow(g, S2.x + S2.w / 2, S2.y + S2.h / 2, 190, [120, 170, 255], .28);
+  // wooden cabinet
+  g.fillStyle = 'rgba(0,0,0,.25)'; rr(g, x + 5, y + 7, w, h, 14); g.fill();
+  const wd = g.createLinearGradient(x, y, x + w, y + h); wd.addColorStop(0, '#8a5a33'); wd.addColorStop(.6, '#5c3a1f'); wd.addColorStop(1, '#4a2e18');
+  g.fillStyle = wd; rr(g, x, y, w, h, 14); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 2; rr(g, x + 2, y + 2, w - 4, h - 4, 12); g.stroke();
+  g.fillStyle = 'rgba(255,230,190,.5)'; g.font = "700 8px ui-monospace, Menlo, monospace"; g.textAlign = 'center';
+  g.fillText('E C H O B A S H   T V', S2.x + S2.w / 2, y + h - 2.5);
+  // control panel: speaker grille, two knobs, power LED
+  const px0 = S2.x + S2.w + 7, pw = x + w - 8 - px0;
+  g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 1.4;
+  for (let k = 0; k < 7; k++) { g.beginPath(); g.moveTo(px0 + 3, y + 16 + k * 6); g.lineTo(px0 + pw - 3, y + 16 + k * 6); g.stroke(); }
+  for (const [ky, a] of [[y + 84, t * .4], [y + 112, -.6]]) {
+    g.fillStyle = '#2b1c10'; g.beginPath(); g.arc(px0 + pw / 2, ky, 9, 0, 7); g.fill();
+    g.fillStyle = '#c9b48f'; g.beginPath(); g.arc(px0 + pw / 2, ky, 6.5, 0, 7); g.fill();
+    g.strokeStyle = '#2b1c10'; g.lineWidth = 2; g.beginPath(); g.moveTo(px0 + pw / 2, ky); g.lineTo(px0 + pw / 2 + Math.cos(a) * 5, ky + Math.sin(a) * 5); g.stroke();
+  }
+  g.fillStyle = Math.sin(t * 4) > -.6 ? '#ff3b3b' : '#6b1d1d'; g.beginPath(); g.arc(px0 + pw / 2, y + 136, 2.6, 0, 7); g.fill();
+  // screen
+  g.save(); rr(g, S2.x, S2.y, S2.w, S2.h, 10); g.clip();
+  g.fillStyle = '#05070c'; g.fillRect(S2.x, S2.y, S2.w, S2.h);
+  const ch = tvChannel(t), ph = t % TV_CH, im = tvThumbs[ch], v = VIDEOS[ch];
+  if (im.complete && im.naturalWidth) {
+    const zoom = 1 + .05 * (ph / TV_CH);                            // slow push-in, like a channel promo
+    const zw = S2.w * zoom, zh = S2.h * zoom;
+    g.drawImage(im, S2.x - (zw - S2.w) / 2, S2.y - (zh - S2.h) / 2, zw, zh);
+  }
+  if (ph < .35 && !reduced.matches) {                                // channel-change static
+    for (let k = 0; k < 220; k++) { g.fillStyle = `rgba(255,255,255,${(Math.random() * .8).toFixed(2)})`; g.fillRect(S2.x + Math.random() * S2.w, S2.y + Math.random() * S2.h, 2 + Math.random() * 6, 1.5); }
+    g.fillStyle = `rgba(200,210,230,${(.55 * (1 - ph / .35)).toFixed(2)})`; g.fillRect(S2.x, S2.y, S2.w, S2.h);
+  }
+  // scanlines + vignette
+  g.fillStyle = 'rgba(0,0,0,.13)'; for (let yy = S2.y; yy < S2.y + S2.h; yy += 3) g.fillRect(S2.x, yy, S2.w, 1);
+  const vg = g.createRadialGradient(S2.x + S2.w / 2, S2.y + S2.h / 2, S2.h * .35, S2.x + S2.w / 2, S2.y + S2.h / 2, S2.w * .62);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.5)'); g.fillStyle = vg; g.fillRect(S2.x, S2.y, S2.w, S2.h);
+  // channel bug (top-left) and channel number (top-right)
+  g.font = "700 9px system-ui, sans-serif"; g.textAlign = 'start';
+  const bugW = g.measureText('\u25CF ECHOBASH TV').width + 12;
+  g.fillStyle = '#ff0033'; rr(g, S2.x + 7, S2.y + 7, bugW, 15, 4); g.fill();
+  g.fillStyle = '#fff'; g.fillText('\u25CF ECHOBASH TV', S2.x + 13, S2.y + 17.5);
+  g.fillStyle = 'rgba(0,0,0,.55)'; rr(g, S2.x + S2.w - 34, S2.y + 7, 27, 15, 4); g.fill();
+  g.fillStyle = '#7ee05a'; g.font = "700 9px ui-monospace, Menlo, monospace"; g.textAlign = 'center'; g.fillText('CH ' + (ch + 1), S2.x + S2.w - 20.5, S2.y + 17.5);
+  // pulsing play button
+  const pulse = reduced.matches ? 1 : 1 + .08 * Math.sin(t * 5);
+  g.save(); g.translate(S2.x + S2.w / 2, S2.y + S2.h / 2 - 6); g.scale(pulse, pulse);
+  g.fillStyle = 'rgba(255,0,51,.92)'; rr(g, -19, -13, 38, 26, 8); g.fill();
+  g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-5, -7); g.lineTo(8, 0); g.lineTo(-5, 7); g.closePath(); g.fill();
+  g.restore();
+  // lower third: category + title (scrolls if it doesn't fit) + call to action
+  g.fillStyle = 'rgba(8,10,18,.82)'; g.fillRect(S2.x, S2.y + S2.h - 32, S2.w, 32);
+  g.fillStyle = c; g.fillRect(S2.x, S2.y + S2.h - 32, 3, 32);
+  g.textAlign = 'start'; g.font = "700 7.5px ui-monospace, Menlo, monospace"; g.fillStyle = c;
+  g.fillText(TV_TAGS[v.tag].toUpperCase(), S2.x + 8, S2.y + S2.h - 22);
+  g.fillStyle = '#ffd23f'; g.textAlign = 'end'; g.fillText(Math.sin(t * 3) > -.3 ? 'TAP TO WATCH \u25B6' : '', S2.x + S2.w - 6, S2.y + S2.h - 22);
+  g.save(); g.beginPath(); g.rect(S2.x + 7, S2.y + S2.h - 18, S2.w - 13, 14); g.clip();
+  g.font = "700 11px system-ui, sans-serif"; g.fillStyle = '#fff'; g.textAlign = 'start';
+  const tw = g.measureText(v.title).width, room = S2.w - 14;
+  const off = tw > room && !reduced.matches ? Math.min(tw - room, Math.max(0, (ph - 1.2) * 22)) : 0;
+  g.fillText(v.title, S2.x + 8 - off, S2.y + S2.h - 7);
+  g.restore();
+  // glass reflection
+  g.fillStyle = 'rgba(255,255,255,.07)'; g.beginPath(); g.moveTo(S2.x, S2.y); g.lineTo(S2.x + S2.w * .5, S2.y); g.lineTo(S2.x, S2.y + S2.h * .7); g.closePath(); g.fill();
+  g.restore();
+  g.strokeStyle = '#1b120a'; g.lineWidth = 3; rr(g, S2.x, S2.y, S2.w, S2.h, 10); g.stroke();
+}
+function tvAt(cx, cy) {
+  const wx = (cx - OX - px * PAR.mid) / S, wy = (cy - OY) / S;
+  return wx >= TV.x - 4 && wx <= TV.x + TV.w + 4 && wy >= TV.y - 36 && wy <= TV.y + TV.h + 6;
+}
+/* the TV pop-up: a bigger TV that actually plays the episode */
+let tvPick = 0;
+function tvSelect(i, play) {
+  tvPick = i; const v = VIDEOS[i];
+  $('tvNowTag').className = 'tv-tag ' + v.tag; $('tvNowTag').textContent = TV_TAGS[v.tag];
+  $('tvNowTitle').textContent = v.title; $('tvNowSub').textContent = v.sub;
+  $('tvNowLink').href = `https://www.youtube.com/watch?v=${v.id}`;
+  $('tvList').querySelectorAll('.tv-item').forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+  const scr = $('tvScreen');
+  // YouTube's player refuses to run inside a file:// page, so there we open YouTube instead
+  if (play && location.protocol !== 'file:') {
+    scr.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1" title="${v.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  } else {
+    scr.innerHTML = `<button type="button" class="tv-poster" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hq720.jpg)" aria-label="Play ${v.title}"><span class="tv-play"></span></button>`;
+    scr.firstChild.addEventListener('click', () => {
+      if (location.protocol === 'file:') window.open(`https://www.youtube.com/watch?v=${v.id}`, '_blank', 'noopener');
+      else tvSelect(i, true);
+    });
+  }
+}
+function openTV() {
+  tvSelect(tvChannel(typeof T === 'number' ? T : 0), false);
+  showDlg($('tvDlg'));
+}
+{
+  const dlg = $('tvDlg'), list = $('tvList');
+  VIDEOS.forEach((v, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tv-item'; b.setAttribute('role', 'listitem');
+    b.innerHTML = `<img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span><i class="tv-tag ${v.tag}">${TV_TAGS[v.tag]}</i></span><b>${v.title}</b>`;
+    b.addEventListener('click', () => { tvSelect(i, true); $('tvScreen').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+    list.appendChild(b);
+  });
+  $('tvOpen').addEventListener('click', openTV);
+  $('tvPeek').addEventListener('click', openTV);
+  $('tvClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { $('tvScreen').innerHTML = ''; });   // stop the video when the TV is closed
+}
 
 /* =========================================================
    CANVAS + WORLD TRANSFORM (world = 1600 × 900, drawn wider)
@@ -2059,6 +2294,8 @@ function render(dt) {
   ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 1; for (let k2 = -6; k2 <= 6; k2 += 4) { ctx.beginPath(); ctx.moveTo(k2, 32); ctx.lineTo(k2, 48); ctx.stroke(); }
   ctx.restore();
 
+  drawTV(ctx, t);
+  { const peek = dockQ.matches && OX + px * PAR.mid + (TV.x + TV.w) * S < 40; if (peek !== tvPeekOn) { tvPeekOn = peek; $('tvPeek').hidden = !peek; } }
   drawMsgBubble(ctx, t);
 
   // mid people (standing at counter + rider)
@@ -2163,8 +2400,8 @@ function linkAt(cx, cy) {
   }
   return null;
 }
-window.addEventListener('pointermove', (e) => { pxT = (e.clientX / W - .5) * -2; cv.style.cursor = msgAt(e.clientX, e.clientY) || cardAt(e.clientX, e.clientY) || linkAt(e.clientX, e.clientY) ? 'pointer' : ''; });
-cv.addEventListener('click', (e) => { if (dragMoved > 8) return; if (msgAt(e.clientX, e.clientY)) { openMsg(); return; } if (cardAt(e.clientX, e.clientY)) { openCard(); return; } const l = linkAt(e.clientX, e.clientY); if (l) window.open(l.url, '_blank', 'noopener'); });
+window.addEventListener('pointermove', (e) => { pxT = (e.clientX / W - .5) * -2; cv.style.cursor = msgAt(e.clientX, e.clientY) || tvAt(e.clientX, e.clientY) || cardAt(e.clientX, e.clientY) || linkAt(e.clientX, e.clientY) ? 'pointer' : ''; });
+cv.addEventListener('click', (e) => { if (dragMoved > 8) return; if (msgAt(e.clientX, e.clientY)) { openMsg(); return; } if (tvAt(e.clientX, e.clientY)) { openTV(); return; } if (cardAt(e.clientX, e.clientY)) { openCard(); return; } const l = linkAt(e.clientX, e.clientY); if (l) window.open(l.url, '_blank', 'noopener'); });
 window.addEventListener('resize', () => { clearTimeout(resize._t); resize._t = setTimeout(resize, 120); });
 reduced.addEventListener?.('change', () => { if (reduced.matches) { cancelAnimationFrame(raf); raf = 0; T = 3.3; cur = clone(target); render(0); } else start(); });
 
