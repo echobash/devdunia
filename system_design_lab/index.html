@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Links resolve from the site root, so the shared masthead, hero and comic styles work from this folder. -->
+<base href="../">
+<title>System Design Lab: build systems for 1 to 1,000,000 RPS | DevDunia</title>
+<meta name="description" content="Drag load balancers, app servers, caches, queues, replicas and shards onto a canvas, wire them up, and simulate 1 to 1,000,000 requests per second. The lab tells you whether your design holds, and why.">
+<link rel="canonical" href="https://devdunia.com/system_design_lab/">
+<meta property="og:title" content="System Design Lab | DevDunia">
+<meta property="og:description" content="Design a system for 1 to 1,000,000 RPS, run the simulation, and find out what breaks and why.">
+<meta property="og:url" content="https://devdunia.com/system_design_lab/">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/comic.css">
+<link rel="stylesheet" href="system_design_lab/css/lab.css">
+</head>
+<body>
+<div data-masthead></div>
+
+<div class="page-wrap">
+
+<div data-tool-hero
+  data-title="System Design Lab"
+  data-chapter="LAB-01"
+  data-category="Practise · System Design"
+  data-icon="🏗️"
+  data-desc="Pick a traffic level from 1 to 1,000,000 requests a second. Drag in servers, load balancers, caches, queues and databases, wire them up and press Run. The simulator pushes the traffic through your design and tells you what breaks, and why."
+  data-color="blue"
+  data-badges="LOAD BALANCING,CACHING,REPLICAS,SHARDING"
+  data-badge-colors="yellow,red,green,purple">
+</div>
+
+<!-- ═════════ 01 · THE LAB ═════════ -->
+<section class="panel lab-panel" aria-labelledby="labTitle">
+  <div class="panel-header"><span id="labTitle">01 · THE LAB: BUILD IT, RUN IT, BREAK IT</span><span class="panel-tag">SAVED IN THIS BROWSER</span></div>
+  <div class="panel-body">
+
+    <div class="lvl-row">
+      <div class="lvl-bar" id="sdlLevels" role="group" aria-label="Traffic level"></div>
+      <div class="progress" id="sdlProgress"></div>
+    </div>
+    <div class="brief" id="sdlBrief"></div>
+
+    <div class="lab" id="sdlLab">
+      <aside class="lab-pal" aria-label="Components">
+        <h3 class="col-h">Components</h3>
+        <p class="col-sub">Drag onto the canvas, or tap to add</p>
+        <div class="pal-list" id="sdlPalette"></div>
+      </aside>
+
+      <div class="lab-stage">
+        <div class="toolbar" role="toolbar" aria-label="Canvas tools">
+          <button type="button" class="tb tb-run" id="bRun">Run ▶</button>
+          <button type="button" class="tb" id="bConnect" aria-pressed="false" title="Tap a node, then the node it sends traffic to">🔗 Connect</button>
+          <span class="tb-sep"></span>
+          <button type="button" class="tb" id="bUndo" title="Undo (⌘/Ctrl+Z)">↶ Undo</button>
+          <button type="button" class="tb" id="bRedo" title="Redo (⌘/Ctrl+Shift+Z)">↷ Redo</button>
+          <button type="button" class="tb" id="bArrange">▦ Auto-arrange</button>
+          <button type="button" class="tb" id="bClear">✕ Clear</button>
+          <span class="tb-sep"></span>
+          <button type="button" class="tb" id="bSolution" title="Load a reference design for this level (Undo restores yours)">💡 Show a solution</button>
+          <span class="tb-sep"></span>
+          <button type="button" class="tb" id="bExport" title="Download this design as JSON">⬇ Export</button>
+          <button type="button" class="tb" id="bImport" title="Load a design from a JSON file">⬆ Import</button>
+          <input type="file" id="fImport" accept="application/json,.json" hidden>
+          <span class="tb-zoom">
+            <button type="button" class="tb tb-sq" id="bZoomOut" aria-label="Zoom out">−</button>
+            <button type="button" class="tb tb-sq" id="bFit" aria-label="Fit design to view">⤢</button>
+            <button type="button" class="tb tb-sq" id="bZoomIn" aria-label="Zoom in">+</button>
+            <button type="button" class="tb" id="bFull" aria-pressed="false" title="Use the whole screen for the lab">⛶ Full screen</button>
+          </span>
+        </div>
+        <div class="canvas" id="sdlCanvas" aria-label="Design canvas"></div>
+        <div class="inspector" id="sdlInspector" aria-live="polite"></div>
+      </div>
+
+      <aside class="lab-res" aria-label="Results">
+        <h3 class="col-h">Verdict</h3>
+        <div id="sdlResult" aria-live="polite"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 02 · HOW GRADING WORKS (infographic flow) ═════════ -->
+<section class="panel" aria-labelledby="flowTitle">
+  <div class="panel-header"><span id="flowTitle">02 · HOW THE LAB GRADES YOU</span><span class="panel-tag">NO ANSWER KEY</span></div>
+  <div class="panel-body">
+    <p class="lead">The lab never compares your drawing with a model answer. It <b>runs the traffic through your design</b>. Any design that holds the load passes, even one nobody has thought of.</p>
+    <ol class="flow">
+      <li class="fl fl-y"><span class="fl-n">1</span><span class="fl-i">📈</span><b>Pick a load</b><small>1 → 1,000,000 requests/sec, each split into static files, reads and writes</small></li>
+      <li class="fl fl-b"><span class="fl-n">2</span><span class="fl-i">🧱</span><b>Drag &amp; wire</b><small>Arrows show where requests travel. Illegal links are refused, with the reason</small></li>
+      <li class="fl fl-g"><span class="fl-n">3</span><span class="fl-i">🌊</span><b>Simulate</b><small>CDN takes static, LBs split evenly, caches answer 80% of reads, replicas take reads, queues batch writes</small></li>
+      <li class="fl fl-o"><span class="fl-n">4</span><span class="fl-i">💥</span><b>Stress test</b><small>Load ÷ capacity on every box, then unplug each server one at a time</small></li>
+      <li class="fl fl-r"><span class="fl-n">5</span><span class="fl-i">⚖️</span><b>Verdict</b><small>FAIL if anything breaks · WARN if fragile or wasteful · PASS if it just works</small></li>
+    </ol>
+    <div class="legend">
+      <span><i class="lg lg-g"></i> under 70% busy: healthy</span>
+      <span><i class="lg lg-a"></i> 70–100%: no room for a spike (warning)</span>
+      <span><i class="lg lg-r"></i> over 100%: requests dropped (fail)</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 03 · TRAFFIC MATH (infographic) ═════════ -->
+<section class="panel" aria-labelledby="mathTitle">
+  <div class="panel-header"><span id="mathTitle">03 · THE TRAFFIC MATH, ONE LEVEL WORKED THROUGH</span><span class="panel-tag">LEVEL 4 · 1,000 RPS</span></div>
+  <div class="panel-body">
+    <div class="math">
+      <div class="m-step"><span class="m-big">1,000</span><span>requests/sec arrive</span><small>400 static · 510 reads · 90 writes</small></div>
+      <div class="m-arr">→</div>
+      <div class="m-step"><span class="m-big">÷ 4</span><span>the load balancer splits evenly</span><small>250 each on 4 large app servers (400 max) → 63% ✓</small></div>
+      <div class="m-arr">→</div>
+      <div class="m-step"><span class="m-big">80%</span><span>of reads hit the cache</span><small>408 answered from memory · 102 misses go on</small></div>
+      <div class="m-arr">→</div>
+      <div class="m-step"><span class="m-big">28%</span><span>DB primary busy</span><small>102 reads ÷ 1,000 + 90 writes ÷ 500</small></div>
+    </div>
+    <div class="bubble-row">
+      <div class="bubble"><b>Without the cache?</b> The DB gets all 510 reads: 51% + 18% = 69%. It survives, but every spike is a gamble, so the lab warns you.</div>
+      <div class="bubble bubble-r"><b>Without the load balancer?</b> One large server gets all 1,000 RPS: 250% busy. More than half the requests are dropped. FAIL.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 04 · CHEAT SHEET ═════════ -->
+<section class="panel" aria-labelledby="cheatTitle">
+  <div class="panel-header"><span id="cheatTitle">04 · COMPONENT CHEAT SHEET</span><span class="panel-tag">TEACHING NUMBERS</span></div>
+  <div class="panel-body">
+    <p class="lead">Round numbers, so you can do the maths in your head. Real hardware varies a lot. What matters is the reasoning: <b>load ÷ capacity</b>, then keep every box under about 70%.</p>
+    <div class="tbl-wrap">
+      <table class="cheat">
+        <thead><tr><th></th><th>Component</th><th>Capacity (each)</th><th>₹ / month</th><th>What it's for</th></tr></thead>
+        <tbody id="sdlCheat"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="chapter-end"><span>END OF LAB-01</span></div>
+</div><!-- /page-wrap -->
+
+<script src="hero-banner.js"></script>
+<script src="masthead.js"></script>
+<script src="author-card.js"></script>
+<script src="system_design_lab/js/components.js"></script>
+<script src="system_design_lab/js/levels.js"></script>
+<script src="system_design_lab/js/simulate.js"></script>
+<script src="system_design_lab/js/rules.js"></script>
+<script src="system_design_lab/js/canvas.js"></script>
+<script src="system_design_lab/js/app.js"></script>
+</body>
+</html>
